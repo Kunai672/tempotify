@@ -9,6 +9,8 @@ export const metadata: Metadata = {
   description: "Same most played tracks, different aesthetics.",
 };
 
+// TODO: Add handler for expired token
+
 export default function RootLayout({
   children,
 }: Readonly<{
