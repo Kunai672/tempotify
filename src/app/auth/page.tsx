@@ -4,12 +4,19 @@ import requestUserAuth from "../../../public/utils/spotify/auth/requestUserAuth"
 import Link from "next/link";
 import getAccessToken from "../../../public/utils/spotify/auth/getAccessToken";
 import { useRouter } from "next/navigation";
+import useUserProfile from "../../../public/ts/hooks/useUserProfile";
+import getUserProfile from "../../../public/utils/spotify/api/getUserProfile";
+import { useUserContext } from "../../../public/utils/context/UserContext";
+import getData from "../../../public/utils/firebase/db/getData";
+import setData from "../../../public/utils/firebase/db/setData";
+import UserProfile from "../../../public/ts/types/UserProfile";
 
 export default function page() {
   const [loading, setLoading] = useState(true);
   const [authCode, setAuthCode] = useState("");
   const [authState, setAuthState] = useState("");
 
+  const userCtx = useUserContext();
   const router = useRouter();
 
   useEffect(() => {
@@ -35,6 +42,25 @@ export default function page() {
       const accessToken = await getAccessToken(code);
 
       if (accessToken) {
+        const userData = await getUserProfile(accessToken);
+
+        if (userData) {
+          const user = userData as UserProfile;
+          const userFromDB = await getData("users", user.id);
+
+          if (!!!userFromDB) {
+            setData("users", user.id, {
+              name: user.display_name,
+              country: user.country,
+              email: user.email,
+            });
+          }
+        }
+
+        if (userData && userCtx) {
+          userCtx.setUserProfile(userData);
+        }
+
         router.push("/");
       } else {
         console.error("No auth token provided.");

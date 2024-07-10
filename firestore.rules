@@ -2,8 +2,14 @@ rules_version = '2';
 
 service cloud.firestore {
   match /databases/{database}/documents {
-    match /{document=**} {
-      allow read, write: if false;
+    match /users/{userId} {
+      allow read: if sameUserId(userId);
+      allow create: if true;
+      allow update: if sameUserId(userId);
     }
   }
+}
+
+function sameUserId(userId) {
+  return request.resource.data.id == userId;
 }
