@@ -16,6 +16,8 @@ export default function Navbar() {
     }
   }, [userCtx]);
 
+  console.log(userProfile);
+
   return (
     <div className="navbar bg-base-100">
       <div className="flex-1">

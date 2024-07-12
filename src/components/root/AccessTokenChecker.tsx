@@ -2,6 +2,7 @@
 import React, { Context, ReactNode, useEffect } from "react";
 import { useUserContext } from "../../../public/utils/context/UserContext";
 import getUserProfile from "../../../public/utils/spotify/api/getUserProfile";
+import refreshAccessToken from "../../../public/utils/spotify/auth/refreshAccessToken";
 
 export default function AccessTokenChecker({
   children,
@@ -15,9 +16,25 @@ export default function AccessTokenChecker({
       const accessToken = localStorage.getItem("access_token");
 
       if (accessToken) {
-        const userData = await getUserProfile(accessToken);
+        const response = await getUserProfile(accessToken);
 
-        userCtx.setUserProfile(userData);
+        if (response) {
+          if (response.error && response.error.status === 401) {
+            const refreshToken = localStorage.getItem("refresh_token");
+
+            if (refreshToken) {
+              const newAccessToken = await refreshAccessToken(refreshToken);
+
+              const newResponse = await getUserProfile(newAccessToken);
+
+              if (newResponse.id) {
+                userCtx.setUserProfile(newResponse);
+              }
+            }
+          } else if (response.id) {
+            userCtx.setUserProfile(response);
+          }
+        }
       }
     }
   };

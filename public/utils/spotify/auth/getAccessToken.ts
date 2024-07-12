@@ -25,7 +25,7 @@ const getAccessToken = async (code: string) => {
 
   if (response.access_token && response.refresh_token) {
     localStorage.setItem("access_token", String(response.access_token));
-    localStorage.setItem("refreshToken", String(response.refresh_token));
+    localStorage.setItem("refresh_token", String(response.refresh_token));
   }
 
   return response.access_token;
