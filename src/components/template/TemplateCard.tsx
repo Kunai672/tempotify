@@ -9,14 +9,20 @@ interface TemplateCardProps {
       alt: string;
     };
     tags: string[];
+    id: string;
   };
+  className?: string;
 }
 
 export default function TemplateCard(props: TemplateCardProps) {
-  const { template } = props;
+  const { template, className } = props;
 
   return (
-    <div className="card card-compact bg-neutral text-neutral-content w-96 shadow-xl">
+    <div
+      className={`card card-compact bg-neutral text-neutral-content w-96 shadow-xl ${
+        className ? className : ""
+      }`}
+    >
       <figure>
         <img
           src={template.img.src}
