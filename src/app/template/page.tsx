@@ -2,20 +2,20 @@
 import React, { useEffect, useState } from "react";
 import getTopTracks from "../../../public/utils/spotify/api/getTopTracks";
 import SpotifyTimeRange from "../../../public/ts/enums/SpotifyTimeRange";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import TrackCard from "@/components/template/TrackCard";
 import Navbar from "@/components/main/Navbar";
-import TemplateCard from "@/components/template/TemplateCard";
 import getTopArtists from "../../../public/utils/spotify/api/getTopArtists";
 import getTopGenres from "../../../public/utils/spotify/api/getTopGenres";
+import TopListView from "@/components/template/TopListView";
+import TemplateListView from "@/components/template/TemplateListView";
 
 // TODO: Generate templates using StableDiffusion
 // TODO: Add preview button on template
 
-// TODO: Add template selection functionality
 // TODO: Add other metrics to display (Top Artists, Top Genres, etc. from receiptify)
 // TODO: Add visualization on stats
-// TODO: Add trivia on stats (you listen to obscure artists, you listen to older artists, you like unhappy songs, )
+// TODO: Add trivia on stats (you listen to obscure artists, you listen to older artists, you like unhappy songs)
+// TODO: Apply dynamic fonts and icons
+// TODO: 
 
 export default function TemplatePage() {
   const [topTracks, setTopTracks] = useState<any[]>([]);
@@ -198,6 +198,7 @@ export default function TemplatePage() {
         {viewIndex === 1 && (
           <TopListView
             topList={topList}
+            selectedTemplate={selectedTemplate}
             handleNext={() => setViewIndex(viewIndex + 1)}
             handleBack={() => setViewIndex(viewIndex - 1)}
             onSelectMetric={(metric: string) => {
@@ -211,132 +212,5 @@ export default function TemplatePage() {
         )}
       </main>
     </>
-  );
-}
-
-interface TopListViewProps {
-  topList: any[];
-  selectedMetric: string;
-  handleNext: () => void;
-  handleBack?: () => void;
-  onSelectMetric: (metric: string) => void;
-}
-
-function TopListView(props: TopListViewProps) {
-  const { topList, handleNext, handleBack, onSelectMetric, selectedMetric } =
-    props;
-
-  return (
-    <div>
-      <div className="flex justify-between px-4">
-        {handleBack && (
-          <div className="flex items-center">
-            <button className="btn btn-success" onClick={handleBack}>
-              <ArrowLeft /> Back to track list
-            </button>
-          </div>
-        )}
-        <div className="text-center mt-10">
-          <h1 className="text-5xl font-bold">Your Top 10 Tracks List</h1>
-          <p className="py-6">
-            Tracks that you know and love are listed below:
-          </p>
-        </div>
-        <div className="flex items-center">
-          <button className="btn btn-success opacity-0" onClick={handleNext}>
-            Select templates <ArrowRight />
-          </button>
-        </div>
-      </div>
-      <div className="flex justify-center gap-8">
-        <div>
-          <div className="artboard artboard-demo bg-primary">
-            <ul>
-              {topList.map((data, index) => {
-                return <li className="bg-primary-content">{data.name}</li>;
-              })}
-            </ul>
-          </div>
-        </div>
-        <div>
-          <h2>Customize your template: </h2>
-          <p>Top things to show:</p>
-          <select
-            className="select select-primary w-full max-w-xs"
-            onChange={(e) => onSelectMetric(e.target.value)}
-            value={selectedMetric}
-          >
-            <option disabled selected>
-              Select
-            </option>
-            <option value="artists">Top Artists</option>
-            <option value="tracks">Top Tracks</option>
-          </select>
-        </div>
-      </div>
-      {/* <div className="grid grid-cols-5 w-full items-center justify-center p-8 gap-4">
-        {topList.map((track, index) => {
-          return <TrackCard key={track.id} track={track} />;
-        })}
-      </div> */}
-    </div>
-  );
-}
-
-interface TemplateListViewProps {
-  templates: any[];
-  handleNext: () => void;
-  handleBack?: () => void;
-  onSelectTemplate: (template: any) => void;
-  selectedTemplate: any;
-}
-
-function TemplateListView(props: TemplateListViewProps) {
-  const {
-    templates,
-    handleNext,
-    handleBack,
-    onSelectTemplate,
-    selectedTemplate,
-  } = props;
-
-  return (
-    <div>
-      <div className="flex justify-between px-4">
-        {handleBack && (
-          <div className="flex items-center">
-            <button className="btn btn-success" onClick={handleBack}>
-              <ArrowLeft /> Back to track list
-            </button>
-          </div>
-        )}
-        <div className="text-center mt-10">
-          <h1 className="text-5xl font-bold">Tempotify Templates</h1>
-          <p className="py-6">Pick a template below!</p>
-        </div>
-        <div className="flex items-center">
-          <button className="btn btn-success" onClick={handleNext}>
-            Select templates <ArrowRight />
-          </button>
-        </div>
-      </div>
-      <div className="grid grid-cols-5 w-full items-center justify-center p-8 gap-4">
-        {templates.map((template) => {
-          const isSelected =
-            selectedTemplate && selectedTemplate.id === template.id;
-
-          return (
-            <div
-              className={`min-w-max min-h-max hover:scale-105 cursor-pointer transition-all ease-in border-2 p-1 rounded-box ${
-                isSelected ? " border-primary" : "border-transparent"
-              }`}
-              onClick={() => onSelectTemplate(template)}
-            >
-              <TemplateCard template={template} />
-            </div>
-          );
-        })}
-      </div>
-    </div>
   );
 }

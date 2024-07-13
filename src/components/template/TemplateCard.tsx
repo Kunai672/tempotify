@@ -1,18 +1,5 @@
 import React from "react";
-
-interface TemplateCardProps {
-  template: {
-    title: string;
-    desc: string;
-    img: {
-      src: string;
-      alt: string;
-    };
-    tags: string[];
-    id: string;
-  };
-  className?: string;
-}
+import TemplateCardProps from "../../../public/ts/interfaces/TemplateCardProps";
 
 export default function TemplateCard(props: TemplateCardProps) {
   const { template, className } = props;
