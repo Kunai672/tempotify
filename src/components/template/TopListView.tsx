@@ -1,23 +1,42 @@
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Template from "../../../public/ts/types/Template";
+import SpotifyTimeRange from "../../../public/ts/enums/SpotifyTimeRange";
+import dateFormat from "dateformat";
+import SpotifySVG from "../svg/SpotifySVG";
+import NewspaperCard from "./cards/newspaper/NewspaperCard";
+import PhotographyCard from "./cards/photography/PhotographyCard";
 
 interface TopListViewProps {
+  userData: any | null;
   topList: any[];
-  selectedMetric: string;
   selectedTemplate: Template;
-  handleNext: () => void;
+  limit: number;
+
+  handleNext?: () => void;
   handleBack?: () => void;
+
   onSelectMetric: (metric: string) => void;
+  selectedMetric: string;
+  onSelectTimeRange: (timeRange: string) => void;
+  selectedTimeRange: string;
+  handleExportImg: (id: string, title: string) => void;
 }
 
 export default function TopListView(props: TopListViewProps) {
   const {
+    userData,
     topList,
+    selectedTemplate,
+    limit,
+
     handleNext,
     handleBack,
+
     onSelectMetric,
     selectedMetric,
-    selectedTemplate,
+    onSelectTimeRange,
+    selectedTimeRange,
+    handleExportImg,
   } = props;
 
   const renderTopList = (selectedMetric: string, topList: any[]) => {
@@ -29,18 +48,87 @@ export default function TopListView(props: TopListViewProps) {
     }
   };
 
+  const renderTimeRange = (selectedTimeRange: string) => {
+    switch (selectedTimeRange) {
+      case SpotifyTimeRange.short_term:
+        return "Last Month";
+      case SpotifyTimeRange.medium_term:
+        return "Last 6 Months";
+      case SpotifyTimeRange.long_term:
+        return "Last Year";
+      default:
+        return "";
+    }
+  };
+
+  const renderUserName = (userData: any) => {
+    if (userData && userData.display_name) {
+      const nameLen = userData.display_name.length;
+
+      if (String(userData.display_name[nameLen - 1]).toLowerCase() === "s") {
+        return `${userData.display_name}' `;
+      } else {
+        return `${userData.display_name}'s `;
+      }
+    }
+
+    return "User's ";
+  };
+
+  const renderMetric = (metric: string) => {
+    if (metric === "artists") {
+      return "Artists ";
+    } else if (metric === "tracks") {
+      return "Tracks ";
+    } else {
+      return "";
+    }
+  };
+
+  const renderListTitle = (metric: string, limit: number) => {
+    if (metric === "artists") {
+      return `My Top ${limit} Artists`;
+    } else if (metric === "tracks") {
+      return `My Top ${limit} Tracks`;
+    } else {
+      return "";
+    }
+  };
+
+  const renderTemplateComponent = (
+    selectedTemplate: Template,
+    selectedMetric: string,
+    titleStr: string,
+    volNo: number,
+    timeRangeStr: string,
+    topList: any[]
+  ) => {
+    if (selectedTemplate.id === "newspaper-1") {
+      return (
+        <NewspaperCard
+          titleStr={titleStr}
+          volNo={volNo}
+          timeRangeStr={timeRangeStr}
+          topList={topList}
+          templateId={selectedTemplate.id}
+          selectedMetric={selectedMetric}
+        />
+      );
+    }
+  };
+
   return (
-    <div>
-      <div className="flex justify-between px-4">
+    <div className="mt-10 mb-20">
+      <div className="flex justify-between px-4 relative">
         {handleBack && (
           <div className="flex items-center">
             <button className="btn btn-success" onClick={handleBack}>
-              <ArrowLeft /> Back to track list
+              <ArrowLeft /> Back to templates list
             </button>
           </div>
         )}
-        <div className="text-center mt-10">
-          <h1 className="text-5xl font-bold">Your Top 10 Tracks List</h1>
+        <div className="text-center">
+          <h1 className="text-5xl font-bold">Your Tempotify List</h1>
           <p className="py-6">
             Tracks that you know and love are listed below:
           </p>
@@ -53,47 +141,69 @@ export default function TopListView(props: TopListViewProps) {
       </div>
       <div className="flex justify-center gap-8">
         <div>
-          <div className="artboard artboard-demo phone-1 relative bg-transparent">
-            <img
-              src={selectedTemplate.img.src}
-              alt={selectedTemplate.img.alt}
-              className="absolute top-0 left-0 object-cover -z-10 h-full w-full"
-              style={{ borderRadius: "inherit" }}
-            />
-            <div
-              className="w-4/5 h-[90%] rounded-box p-4 text-white"
-              style={{ backgroundColor: "rgba(0, 0, 0, 0.5)" }}
-            >
-              <h3 className="w-full text-center text-2xl uppercase">
-                Tempotify
-              </h3>
-              <ul>
-                {topList.map((data, index) => {
-                  return <li>{data.name}</li>;
-                })}
-              </ul>
-            </div>
-          </div>
+          {/* {renderTemplateComponent(
+            selectedTemplate,
+            selectedMetric,
+            renderListTitle(selectedMetric, limit),
+            1,
+            renderTimeRange(selectedTimeRange),
+            topList
+          )} */}
+          <PhotographyCard
+            titleStr={renderListTitle(selectedMetric, limit)}
+            volNo={1}
+            timeRangeStr={renderTimeRange(selectedTimeRange)}
+            topList={topList}
+            templateId={selectedTemplate.id}
+            selectedMetric={selectedMetric}
+          />
         </div>
         <div>
-          <h2>Customize your template: </h2>
-          <p>Top things to show:</p>
-          <select
-            className="select select-primary w-full max-w-xs"
-            onChange={(e) => onSelectMetric(e.target.value)}
-            value={selectedMetric}
-          >
-            <option selected>Select</option>
-            <option value="artists">Top Artists</option>
-            <option value="tracks">Top Tracks</option>
-          </select>
+          <h2 className="text-xl font-bold mb-5">Customize your template: </h2>
+          <div className="mb-4">
+            <p className="mb-2">Top things to show:</p>
+            <select
+              className="select select-primary w-full max-w-xs"
+              onChange={(e) => onSelectMetric(e.target.value)}
+              value={selectedMetric}
+            >
+              <option value="" disabled>
+                Select
+              </option>
+              <option value="artists">Top Artists</option>
+              <option value="tracks">Top Tracks</option>
+            </select>
+          </div>
+          <div className="mb-4">
+            <p className="mb-2">Time Range:</p>
+            <select
+              className="select select-primary w-full max-w-xs"
+              onChange={(e) => onSelectTimeRange(e.target.value)}
+              value={selectedTimeRange}
+            >
+              <option value="" disabled>
+                Select
+              </option>
+              <option value={SpotifyTimeRange.short_term}>Last Month</option>
+              <option value={SpotifyTimeRange.medium_term}>Last 6 Month</option>
+              <option value={SpotifyTimeRange.long_term}>Last Year</option>
+            </select>
+          </div>
+          <div className="mb-4">
+            <button
+              className="btn btn-primary"
+              onClick={() =>
+                handleExportImg(
+                  selectedTemplate.id,
+                  renderListTitle(selectedMetric, limit)
+                )
+              }
+            >
+              Save as Image
+            </button>
+          </div>
         </div>
       </div>
-      {/* <div className="grid grid-cols-5 w-full items-center justify-center p-8 gap-4">
-        {topList.map((track, index) => {
-          return <TrackCard key={track.id} track={track} />;
-        })}
-      </div> */}
     </div>
   );
 }

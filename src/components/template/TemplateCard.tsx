@@ -6,18 +6,18 @@ export default function TemplateCard(props: TemplateCardProps) {
 
   return (
     <div
-      className={`card card-compact bg-neutral text-neutral-content w-96 shadow-xl ${
+      className={`card card-compact bg-neutral text-neutral-content w-full h-full shadow-xl flex flex-col ${
         className ? className : ""
       }`}
     >
-      <figure>
+      <figure className="w-full overflow-hidden object-cover aspect-square relative">
         <img
           src={template.img.src}
           alt={template.img.alt}
-          className="object-cover aspect-square"
+          className="absolute top-0 left-0"
         />
       </figure>
-      <div className="card-body">
+      <div className="card-body grow">
         <h2 className="card-title">
           {template.title}
           {/* <div className="badge badge-secondary">NEW</div> */}

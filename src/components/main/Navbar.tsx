@@ -17,7 +17,7 @@ export default function Navbar() {
   }, [userCtx]);
 
   return (
-    <div className="navbar bg-base-100">
+    <div className="navbar bg-base-100 border-b-2 border-primary">
       <div className="flex-1">
         <a className="btn btn-ghost text-xl">Tempotify</a>
       </div>

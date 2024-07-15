@@ -45,7 +45,8 @@ export default function TemplateListView(props: TemplateListViewProps) {
 
           return (
             <div
-              className={`min-w-max min-h-max hover:scale-105 cursor-pointer transition-all ease-in border-2 p-1 rounded-box ${
+              key={template.id}
+              className={`w-full h-full hover:scale-105 cursor-pointer transition-all ease-in border-2 p-1 rounded-box ${
                 isSelected ? " border-primary" : "border-transparent"
               }`}
               onClick={() => onSelectTemplate(template)}

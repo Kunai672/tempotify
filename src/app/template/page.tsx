@@ -7,109 +7,86 @@ import getTopArtists from "../../../public/utils/spotify/api/getTopArtists";
 import getTopGenres from "../../../public/utils/spotify/api/getTopGenres";
 import TopListView from "@/components/template/TopListView";
 import TemplateListView from "@/components/template/TemplateListView";
-
-// TODO: Generate templates using StableDiffusion
-// TODO: Add preview button on template
-
-// TODO: Add other metrics to display (Top Artists, Top Genres, etc. from receiptify)
-// TODO: Add visualization on stats
-// TODO: Add trivia on stats (you listen to obscure artists, you listen to older artists, you like unhappy songs)
-// TODO: Apply dynamic fonts and icons
-// TODO: 
+import { useUserContext } from "../../../public/utils/context/UserContext";
+import * as htmlToImage from "html-to-image";
+import downloadJS from "downloadjs";
+import Footer from "@/components/main/Footer";
 
 export default function TemplatePage() {
+  const [accessToken, setAccessToken] = useState<string>("");
   const [topTracks, setTopTracks] = useState<any[]>([]);
   const [topArtists, setTopArtists] = useState<any[]>([]);
-  const [topGenres, setTopGenres] = useState<any[]>([]);
+
   const [topList, setTopList] = useState<any[]>([]);
-  const [selectedMetric, setSelectedMetric] = useState<string>("");
+
+  const [selectedMetric, setSelectedMetric] = useState<string>("artists");
+  const [selectedTimeRange, setSelectedTimeRange] = useState<SpotifyTimeRange>(
+    SpotifyTimeRange.short_term
+  );
+  const [limit, setLimit] = useState(10);
+  const [offset, setOffset] = useState(0);
+
   const [templates, setTemplates] = useState<any[]>([
     {
-      title: "White flowers",
-      desc: "Background of white flowers blooming.",
+      title: "Newspaper",
+      desc: "Feature your top artists or tracks on a newspaper-styled template.",
       img: {
-        src: "/images/templates/white-flowers.jpg",
+        src: "/images/templates/newspaper/template-image.jpg",
         alt: "White flower background",
       },
-      tags: ["Flowers", "White", "Aesthetic"],
-      id: "1",
+      tags: ["News"],
+      id: "newspaper-1",
+    },
+    {
+      title: "Polaroid",
+      desc: "Polaroid wall for your top artists or tracks.",
+      img: {
+        src: "/images/templates/photography/template-image.jpg",
+        alt: "White flower background",
+      },
+      tags: ["Photography", "Aesthetic"],
+      id: "polaroid-1",
     },
   ]);
   const [viewIndex, setViewIndex] = useState(0);
   const [selectedTemplate, setSelectedTemplate] = useState<any | null>(null);
 
+  const userCtx = useUserContext();
+
   useEffect(() => {
     const accessToken = localStorage.getItem("access_token");
 
     if (accessToken) {
-      fetchTopTracks(accessToken);
-      fetchTopArtists(accessToken);
-      // fetchTopGenres(accessToken);
+      setAccessToken(accessToken);
+
+      handleTopListViewSelect(
+        selectedMetric,
+        selectedTimeRange,
+        accessToken,
+        limit,
+        offset
+      );
     }
   }, [localStorage]);
 
-  const fetchTopTracks = async (accessToken: string) => {
-    if (topTracks.length > 0) {
-      return;
-    }
-
-    const data = await getTopTracks(
-      accessToken,
-      SpotifyTimeRange.short_term,
-      10,
-      0
-    );
+  const fetchTopTracks = async (
+    accessToken: string,
+    timeRange: SpotifyTimeRange,
+    limit: number,
+    offset: number
+  ) => {
+    const data = await getTopTracks(accessToken, timeRange, limit, offset);
 
     if (data) {
       const tracks = data.items;
 
       const trackSmpl = simplifyTrackList(tracks);
 
-      setTopTracks(trackSmpl);
+      return trackSmpl;
+    } else {
+      return [];
     }
   };
-
-  const fetchTopArtists = async (accessToken: string) => {
-    if (topArtists.length > 0) {
-      return;
-    }
-
-    const data = await getTopArtists(
-      accessToken,
-      SpotifyTimeRange.short_term,
-      10,
-      0
-    );
-
-    if (data) {
-      const artists = data.items;
-
-      const artistSmpl = simplifyArtists(artists);
-
-      setTopArtists(artistSmpl);
-    }
-  };
-
-  // const fetchTopGenres = async (accessToken: string) => {
-  //   if (topGenres.length > 0) {
-  //     return;
-  //   }
-
-  //   const data = await getTopGenres(
-  //     accessToken,
-  //     SpotifyTimeRange.short_term,
-  //     10,
-  //     0
-  //   );
-
-  //   if (data) {
-  //     const tracks = data.items;
-
-  //     // const trackSmpl = simplifyTrackList(tracks);
-
-  //     setTopGenres(tracks);
-  //   }
-  // };
 
   const simplifyTrackList = (trackList: any[]) => {
     if (trackList.length > 0) {
@@ -120,7 +97,9 @@ export default function TemplatePage() {
         return {
           name: track.name,
           duration: millisToMinutesAndSeconds(track.duration_ms),
-          artists: getArtistsAsStr(Array.from(track.artists || [])),
+          artists: Array.from(track.artists || []).map((artist: any) => {
+            return artist.name;
+          }),
           imgUrl: imgUrl,
           id: track.id,
         };
@@ -130,33 +109,66 @@ export default function TemplatePage() {
     return [];
   };
 
+  const fetchTopArtists = async (
+    accessToken: string,
+    timeRange: SpotifyTimeRange,
+    limit: number,
+    offset: number
+  ) => {
+    const data = await getTopArtists(accessToken, timeRange, limit, offset);
+
+    if (data) {
+      const artists = data.items;
+
+      const artistSmpl = simplifyArtists(artists);
+
+      return artistSmpl;
+    } else {
+      return [];
+    }
+  };
+
   const simplifyArtists = (artists: any[]) => {
     if (artists.length > 0) {
-      return artists.map((artist) => {
+      const artistSmpl = artists.map((artist) => {
         const imgUrl = artist.images.length > 0 ? artist.images[0].url : "";
+        const genres = Array.from(artist.genres || []) as string[];
 
         return {
           name: artist.name,
           popularity: artist.popularity,
           imgUrl: imgUrl,
           id: artist.id,
+          genres: genres
+            .map((genre: string) => capitalizeGenre(genre))
+            .slice(0, 3),
         };
       });
+
+      return artistSmpl;
     }
 
     return [];
   };
 
-  const getArtistsAsStr = (artistList: any[]) => {
-    if (artistList.length > 0) {
-      return artistList
-        .map((artist) => {
-          return artist.name;
-        })
-        .join(", ");
-    }
+  const capitalizeGenre = (genre: string) => {
+    const splitSpaces = genre.split(" ");
 
-    return "";
+    const splitAmper = splitSpaces.map((str) => str.split("&"));
+
+    const splitAll = [] as string[];
+
+    splitAmper.forEach((arr) => {
+      const upperArr = arr.map((str) => str[0].toUpperCase() + str.slice(1));
+
+      if (upperArr.length > 0) {
+        splitAll.push(upperArr.join("&"));
+      } else {
+        splitAll.push(upperArr[0]);
+      }
+    });
+
+    return splitAll.join(" ");
   };
 
   const getTopList = (selectedMetric: string) => {
@@ -174,6 +186,37 @@ export default function TemplatePage() {
     var minutes = Math.floor(millis / 60000);
     var seconds = Number(((millis % 60000) / 1000).toFixed(0));
     return minutes + ":" + (seconds < 10 ? "0" : "") + seconds;
+  };
+
+  const handleTopListViewSelect = async (
+    metric: string,
+    timeRange: SpotifyTimeRange,
+    accessToken: string,
+    limit: number,
+    offset: number
+  ) => {
+    setSelectedMetric(metric);
+    setSelectedTimeRange(timeRange);
+
+    if (metric === "artists") {
+      const data = await fetchTopArtists(accessToken, timeRange, limit, offset);
+
+      setTopList(data);
+    } else if (metric === "tracks") {
+      const data = await fetchTopTracks(accessToken, timeRange, limit, offset);
+
+      setTopList(data);
+    }
+  };
+
+  const exportToJpeg = (id: string, title: string) => {
+    const node = document.getElementById(id);
+
+    if (node) {
+      htmlToImage.toJpeg(node).then(function (dataUrl) {
+        downloadJS(dataUrl, `${title}.jpeg`);
+      });
+    }
   };
 
   return (
@@ -197,20 +240,48 @@ export default function TemplatePage() {
         )}
         {viewIndex === 1 && (
           <TopListView
-            topList={topList}
+            userData={
+              userCtx && userCtx.userProfile ? userCtx.userProfile : null
+            }
             selectedTemplate={selectedTemplate}
-            handleNext={() => setViewIndex(viewIndex + 1)}
+            topList={topList.map((data, index) => {
+              return data;
+              // return {
+              //   name: "Artist " + (index + 1),
+              //   popularity: 100,
+              //   imgUrl: "",
+              //   id: "test" + index,
+              //   genres: ["genre 1", "genre 2"],
+              // };
+            })}
+            limit={limit}
+            // handleNext={() => setViewIndex(viewIndex + 1)}
             handleBack={() => setViewIndex(viewIndex - 1)}
-            onSelectMetric={(metric: string) => {
-              const topList = getTopList(metric);
-
-              setSelectedMetric(metric);
-              setTopList(topList);
-            }}
+            onSelectMetric={(metric: string) =>
+              handleTopListViewSelect(
+                metric,
+                selectedTimeRange,
+                accessToken,
+                limit,
+                offset
+              )
+            }
             selectedMetric={selectedMetric}
+            onSelectTimeRange={(timeRange: string) => {
+              handleTopListViewSelect(
+                selectedMetric,
+                timeRange as SpotifyTimeRange,
+                accessToken,
+                limit,
+                offset
+              );
+            }}
+            selectedTimeRange={selectedTimeRange}
+            handleExportImg={exportToJpeg}
           />
         )}
       </main>
+      <Footer />
     </>
   );
 }
