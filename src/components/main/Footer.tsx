@@ -5,10 +5,18 @@ export default function Footer() {
   return (
     <footer className="footer footer-center bg-base-200 text-base-content rounded p-10 border-t-2 border-primary">
       <nav className="grid grid-flow-col gap-4">
-        <a className="link link-hover">About us</a>
-        <a className="link link-hover">Contact</a>
-        <a className="link link-hover">Terms & Conditions</a>
-        <a className="link link-hover">Privacy Policy</a>
+        <Link href="/about" className="link link-hover">
+          About us
+        </Link>
+        <Link href="/contact" className="link link-hover">
+          Contact
+        </Link>
+        <Link href="/terms" className="link link-hover">
+          Terms & Condition
+        </Link>
+        <Link href="/privacy" className="link link-hover">
+          Privacy Policy
+        </Link>
       </nav>
       {/* <nav>
         <div className="grid grid-flow-col gap-4">
@@ -50,8 +58,8 @@ export default function Footer() {
       <aside>
         <p>
           Copyright © {new Date().getFullYear()} - All right reserved{" "}
-          <Link href="/">
-            <p className="link">tempotify.app</p>
+          <Link href="/" className="link">
+            tempotify.app
           </Link>
         </p>
       </aside>

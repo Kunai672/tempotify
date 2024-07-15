@@ -46,15 +46,12 @@ export default function page() {
 
         if (userData) {
           const user = userData as UserProfile;
-          const userFromDB = await getData("users", user.id);
 
-          if (!!!userFromDB) {
-            setData("users", user.id, {
-              name: user.display_name,
-              country: user.country,
-              email: user.email,
-            });
-          }
+          setData("users", user.id, {
+            name: user.display_name,
+            country: user.country,
+            email: user.email,
+          });
         }
 
         if (userData && userCtx) {
