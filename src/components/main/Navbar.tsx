@@ -19,7 +19,14 @@ export default function Navbar() {
   return (
     <div className="navbar bg-base-100 border-b-2 border-primary">
       <div className="flex-1">
-        <a className="btn btn-ghost text-xl">Tempotify</a>
+        <Link href="/">
+          <div className="flex items-center">
+            <div className="w-9 rounded-full overflow-hidden mr-2">
+              <img src="/images/assets/Tempotify_logo.png" />
+            </div>
+            <p className="text-xl font-bold">Tempotify</p>
+          </div>
+        </Link>
       </div>
       <div className="flex-none">
         <ul className="menu menu-horizontal px-1 items-center">
@@ -27,7 +34,7 @@ export default function Navbar() {
             <Link href="/">Home</Link>
           </li>
           <li>
-            <Link href="#">About</Link>
+            <Link href="/about">About</Link>
           </li>
           {userProfile ? (
             <>
