@@ -18,6 +18,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" data-theme="forest">
+      <head>
+        <meta name="google-adsense-account" content="ca-pub-7626230053400613" />
+      </head>
       <body className={inter.className}>
         <UserContextProvider>
           <AccessTokenChecker>{children}</AccessTokenChecker>
