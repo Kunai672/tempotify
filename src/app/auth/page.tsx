@@ -51,6 +51,7 @@ export default function AuthPage() {
             name: user.display_name,
             country: user.country,
             email: user.email,
+            id: user.id,
           });
         }
 
