@@ -29,15 +29,18 @@ export default function AboutPage() {
                   <p>
                     One day, I came across one of my IG mutuals posting their
                     top 10 track lists for the month using{" "}
-                    <Link target="_blank" href="https://receiptify.herokuapp.com/">
+                    <Link
+                      target="_blank"
+                      href="https://receiptify.herokuapp.com/"
+                    >
                       <span className="link">Receiptify by Michelle Liu.</span>
                     </Link>
                   </p>
                   <p>
-                    I've checked it out and saw that it has two templates to
+                    {`I've checked it out and saw that it has two templates to
                     choose from. I really love the design and idea behind it and
                     wanted to extend upon it by adding new templates which gave
-                    birth to the idea for Tempotify.
+                    birth to the idea for Tempotify.`}
                   </p>
                 </div>
               </div>

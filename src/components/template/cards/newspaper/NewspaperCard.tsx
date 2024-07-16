@@ -96,12 +96,8 @@ export default function NewspaperCard(props: NewsPaperCardProps) {
           {topList.length > 5 &&
             topList.slice(5).map((data, index) => {
               return (
-                <div>
-                  <CardSwitcher
-                    key={data.id}
-                    metric={selectedMetric}
-                    data={data}
-                  />
+                <div key={data.id}>
+                  <CardSwitcher metric={selectedMetric} data={data} />
                 </div>
               );
             })}

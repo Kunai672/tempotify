@@ -11,7 +11,7 @@ import getData from "../../../public/utils/firebase/db/getData";
 import setData from "../../../public/utils/firebase/db/setData";
 import UserProfile from "../../../public/ts/types/UserProfile";
 
-export default function page() {
+export default function AuthPage() {
   const [loading, setLoading] = useState(true);
   const [authCode, setAuthCode] = useState("");
   const [authState, setAuthState] = useState("");
