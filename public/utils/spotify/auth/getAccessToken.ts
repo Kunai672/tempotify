@@ -1,10 +1,13 @@
 import SPOTIFYCLIENTID from "../../../../.secrets/SPOTIFYCLIENTID";
-import SPOTIFYREDIRECTURI from "../../../../.secrets/SPOTIFYREDIRECTURI";
 
 const getAccessToken = async (code: string) => {
   const url = "https://accounts.spotify.com/api/token";
   // stored in the previous step
   let codeVerifier = localStorage.getItem("code_verifier");
+
+  const redirectURI = `${location.protocol}//${location.hostname}${
+    location.port ? `:${location.port}` : ""
+  }/auth`;
 
   const payload = {
     method: "POST",
@@ -15,7 +18,7 @@ const getAccessToken = async (code: string) => {
       client_id: SPOTIFYCLIENTID,
       grant_type: "authorization_code",
       code,
-      redirect_uri: SPOTIFYREDIRECTURI,
+      redirect_uri: redirectURI,
       code_verifier: codeVerifier || "",
     }),
   };

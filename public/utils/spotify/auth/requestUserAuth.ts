@@ -2,7 +2,6 @@ import base64encode from "./base64encode";
 import generateRandomString from "./generateRandomString";
 import generateSHA256 from "./generateSHA256";
 import SPOTIFYCLIENTID from "../../../../.secrets/SPOTIFYCLIENTID";
-import SPOTIFYREDIRECTURI from "../../../../.secrets/SPOTIFYREDIRECTURI";
 
 const requestUserAuth = async () => {
   const codeVerifier = generateRandomString(64);
@@ -10,7 +9,9 @@ const requestUserAuth = async () => {
   const codeChallenge = base64encode(hashed);
 
   const clientId = SPOTIFYCLIENTID;
-  const redirectUri = SPOTIFYREDIRECTURI;
+  const redirectURI = `${location.protocol}//${location.hostname}${
+    location.port ? `:${location.port}` : ""
+  }/auth`;
 
   const scope = "user-read-private user-read-email user-top-read";
   const authUrl = new URL("https://accounts.spotify.com/authorize");
@@ -24,7 +25,7 @@ const requestUserAuth = async () => {
     scope,
     code_challenge_method: "S256",
     code_challenge: codeChallenge,
-    redirect_uri: redirectUri,
+    redirect_uri: redirectURI,
   };
 
   authUrl.search = new URLSearchParams(params).toString();
