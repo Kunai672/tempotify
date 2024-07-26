@@ -12,14 +12,14 @@ export default function AboutPage() {
           <div className="hero-content">
             <div className="text-left">
               <div className="flex flex-col items-center w-4/5 mx-auto mb-6">
-                <div className="w-3/6 mb-8 text-left">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
                   <h1 className="text-4xl font-bold mb-4 text-center">
                     Privacy Policy
                   </h1>
                   <p className="text-center">Effective Date: July 16 2024</p>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     1. Introduction
                   </h2>
                   <p>
@@ -39,8 +39,8 @@ export default function AboutPage() {
                     do not access the Site.
                   </p>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     2. Information We Collect
                   </h2>
                   <p>We collect the following information from you:</p>
@@ -59,8 +59,8 @@ export default function AboutPage() {
                     </li>
                   </ul>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     3. How We Use Your Information
                   </h2>
                   <p>We use your information for the following purposes:</p>
@@ -81,8 +81,8 @@ export default function AboutPage() {
                     </li>
                   </ul>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     4. How We Share Your Information
                   </h2>
                   <p>
@@ -103,8 +103,8 @@ export default function AboutPage() {
                     </li>
                   </ul>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     5. Data Security
                   </h2>
                   <p>
@@ -115,8 +115,8 @@ export default function AboutPage() {
                     information, we cannot guarantee its absolute security.
                   </p>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     6. Your Data Protection Rights
                   </h2>
                   <p>
@@ -143,8 +143,8 @@ export default function AboutPage() {
                     </li>
                   </ul>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     7. Cookies and Tracking Technologies
                   </h2>
                   <p>
@@ -155,8 +155,8 @@ export default function AboutPage() {
                     of our Site may not function properly.
                   </p>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     8. Changes to This Privacy Policy
                   </h2>
                   <p>
@@ -167,8 +167,8 @@ export default function AboutPage() {
                     for any changes.
                   </p>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     9. Contact Us
                   </h2>
                   <p>

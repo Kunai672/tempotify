@@ -19,26 +19,27 @@ export default function TemplateListView(props: TemplateListViewProps) {
   } = props;
 
   return (
-    <div>
-      <div className="flex justify-between px-4">
-        {handleBack && (
-          <div className="flex items-center">
-            <button className="btn btn-success opacity-0" onClick={handleBack}>
-              <ArrowLeft /> Back to track list
-            </button>
-          </div>
-        )}
-        <div className="text-center mt-10">
+    <div className="mt-10 mb-20">
+      <div className="relative">
+        <div className="text-center">
           <h1 className="text-5xl font-bold">Tempotify Templates</h1>
           <p className="py-6">Pick a template below!</p>
         </div>
-        <div className="flex items-center">
-          <button className="btn btn-success" onClick={handleNext}>
+        <div className="static w-full justify-end mt-4 lg:mt-0 lg:absolute lg:w-max top-1/3 right-4 -translate-y-1/2 flex items-center">
+          <button
+            className="btn btn-success disabled:cursor-not-allowed"
+            onClick={() => {
+              if (selectedTemplate) {
+                handleNext();
+              }
+            }}
+            disabled={!!!selectedTemplate}
+          >
             Create your list <ArrowRight />
           </button>
         </div>
       </div>
-      <div className="grid grid-cols-5 w-full items-center justify-center p-8 gap-4">
+      <div className="max-w-96 md:max-w-[unset] w-full mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 items-center justify-center p-8 gap-4">
         {templates.map((template) => {
           const isSelected =
             selectedTemplate && selectedTemplate.id === template.id;

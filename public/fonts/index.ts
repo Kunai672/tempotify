@@ -4,6 +4,7 @@ import {
   Indie_Flower,
   Sacramento,
   Alice,
+  Poppins,
 } from "next/font/google";
 
 export const roboto400 = Roboto({
@@ -39,5 +40,15 @@ export const sacramento = Sacramento({
 
 export const alice = Alice({
   weight: "400",
+  subsets: ["latin"],
+});
+
+export const poppins = Poppins({
+  weight: "400",
+  subsets: ["latin"],
+});
+
+export const poppins600 = Poppins({
+  weight: "600",
   subsets: ["latin"],
 });

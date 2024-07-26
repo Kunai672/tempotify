@@ -32,7 +32,7 @@ export default function TemplatePage() {
       desc: "Feature your top artists or tracks on a newspaper-styled template.",
       img: {
         src: "/images/templates/newspaper/template-image.jpg",
-        alt: "White flower background",
+        alt: "Newspaper background",
       },
       tags: ["News"],
       id: "newspaper-1",
@@ -42,10 +42,20 @@ export default function TemplatePage() {
       desc: "Polaroid wall for your top artists or tracks.",
       img: {
         src: "/images/templates/photography/template-image.jpg",
-        alt: "White flower background",
+        alt: "Polaroid background",
       },
       tags: ["Photography", "Aesthetic"],
       id: "polaroid-1",
+    },
+    {
+      title: "Note",
+      desc: "Apple-like note app aesthetic for your top artists or tracks.",
+      img: {
+        src: "/images/templates/note/template-image.jpg",
+        alt: "Note background",
+      },
+      tags: ["Note", "Aesthetic", "Simple"],
+      id: "note-1",
     },
   ]);
   const [viewIndex, setViewIndex] = useState(0);

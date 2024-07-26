@@ -59,7 +59,7 @@ export default function AuthPage() {
           userCtx.setUserProfile(userData);
         }
 
-        router.push("/");
+        router.push("/template");
       } else {
         console.error("No auth token provided.");
       }

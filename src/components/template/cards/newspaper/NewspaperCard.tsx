@@ -26,7 +26,7 @@ export default function NewspaperCard(props: NewsPaperCardProps) {
       style={{ fontFamily: "Arial" }}
       id={templateId}
     >
-      <div className="w-full h-full rounded-box p-4 bg-white">
+      <div className="w-full h-full rounded-box p-4 bg-white flex flex-col">
         <div className="flex mb-2 justify-between items-center text-xs">
           <p className="uppercase">
             <b className={roboto700.className}>
@@ -92,7 +92,7 @@ export default function NewspaperCard(props: NewsPaperCardProps) {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 gap-4 mt-4">
+        <div className="grid grid-cols-2 gap-4 mt-4 grow">
           {topList.length > 5 &&
             topList.slice(5).map((data, index) => {
               return (
@@ -103,10 +103,7 @@ export default function NewspaperCard(props: NewsPaperCardProps) {
             })}
         </div>
 
-        <div
-          className="w-full flex justify-between items-center border-t-2 border-black pt-3 mt-4"
-          // style={{ transform: "translateX(-50%)", left: "50%" }}
-        >
+        <div className="w-full flex justify-between items-center border-t-2 border-black pt-3 mt-auto">
           <div className="w-1/2">
             <SpotifySVG fill="#000" className="w-auto h-5" />
           </div>

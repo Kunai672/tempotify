@@ -12,14 +12,14 @@ export default function TermsPage() {
           <div className="hero-content">
             <div className="text-left">
               <div className="flex flex-col items-center w-4/5 mx-auto mb-6">
-                <div className="w-3/6 mb-8 text-left">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
                   <h1 className="text-4xl font-bold mb-4 text-center">
                     Terms & Conditions
                   </h1>
                   <p className="text-center">Effective Date: July 16 2024</p>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     1. Introduction
                   </h2>
                   <p>
@@ -37,8 +37,8 @@ export default function TermsPage() {
                     these terms, please do not use the Site.
                   </p>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     2. Use of the Site
                   </h2>
                   <p>
@@ -47,8 +47,8 @@ export default function TermsPage() {
                     with the Site or its servers.
                   </p>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     3. User Responsibilities
                   </h2>
                   <p>
@@ -58,8 +58,8 @@ export default function TermsPage() {
                     any unauthorized use of your account.
                   </p>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     4. Intellectual Property
                   </h2>
                   <p>
@@ -69,8 +69,8 @@ export default function TermsPage() {
                     from the Site without our express written permission.
                   </p>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     5. Privacy Policy
                   </h2>
                   <p>
@@ -87,8 +87,8 @@ export default function TermsPage() {
                     in the Privacy Policy.
                   </p>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     6. Termination
                   </h2>
                   <p>
@@ -98,8 +98,8 @@ export default function TermsPage() {
                     users.
                   </p>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     7. Limitation of Liability
                   </h2>
                   <p>
@@ -109,8 +109,8 @@ export default function TermsPage() {
                     access the Site.
                   </p>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     8. Governing Law
                   </h2>
                   <p>
@@ -119,8 +119,8 @@ export default function TermsPage() {
                     without regard to its conflict of law principles.
                   </p>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     9. Dispute Resolution
                   </h2>
                   <p>
@@ -129,8 +129,8 @@ export default function TermsPage() {
                     Republic of the Philippines.
                   </p>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     10. Changes to Terms
                   </h2>
                   <p>
@@ -139,8 +139,8 @@ export default function TermsPage() {
                     any changes constitutes your acceptance of the new Terms.
                   </p>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
+                  <h2 className="text-2xl font-bold mb-4 text-left">
                     11. Contact Us
                   </h2>
                   <p>

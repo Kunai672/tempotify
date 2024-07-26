@@ -1,3 +1,4 @@
+"use client";
 import { ArrowLeft, ArrowRight } from "lucide-react";
 import Template from "../../../public/ts/types/Template";
 import SpotifyTimeRange from "../../../public/ts/enums/SpotifyTimeRange";
@@ -5,6 +6,9 @@ import dateFormat from "dateformat";
 import SpotifySVG from "../svg/SpotifySVG";
 import NewspaperCard from "./cards/newspaper/NewspaperCard";
 import PhotographyCard from "./cards/photography/PhotographyCard";
+import * as htmlToImage from "html-to-image";
+import { useEffect, useState } from "react";
+import NoteCard from "./cards/note/NoteCard";
 
 interface TopListViewProps {
   userData: any | null;
@@ -13,7 +17,7 @@ interface TopListViewProps {
   limit: number;
 
   handleNext?: () => void;
-  handleBack?: () => void;
+  handleBack: () => void;
 
   onSelectMetric: (metric: string) => void;
   selectedMetric: string;
@@ -39,14 +43,17 @@ export default function TopListView(props: TopListViewProps) {
     handleExportImg,
   } = props;
 
-  const renderTopList = (selectedMetric: string, topList: any[]) => {
-    if (selectedMetric === "artists") {
-      return topList.map((data, index) => {});
-    } else if (selectedMetric === "tracks") {
-    } else {
-      return [];
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    if (selectedTemplate.id) {
+      setLoading(true);
+
+      setTimeout(() => {
+        generatePreview(selectedTemplate.id, "preview-display");
+      }, 250);
     }
-  };
+  }, [selectedTemplate, selectedMetric, selectedTimeRange]);
 
   const renderTimeRange = (selectedTimeRange: string) => {
     switch (selectedTimeRange) {
@@ -114,51 +121,93 @@ export default function TopListView(props: TopListViewProps) {
           selectedMetric={selectedMetric}
         />
       );
+    } else if (selectedTemplate.id === "polaroid-1") {
+      return (
+        <PhotographyCard
+          titleStr={titleStr}
+          volNo={volNo}
+          timeRangeStr={timeRangeStr}
+          topList={topList}
+          templateId={selectedTemplate.id}
+          selectedMetric={selectedMetric}
+        />
+      );
+    } else if (selectedTemplate.id === "note-1") {
+      return (
+        <NoteCard
+          titleStr={titleStr}
+          volNo={volNo}
+          timeRangeStr={timeRangeStr}
+          topList={topList}
+          templateId={selectedTemplate.id}
+          selectedMetric={selectedMetric}
+        />
+      );
+    }
+  };
+
+  const generatePreview = (id: string, imgNodeId: string) => {
+    const node = document.getElementById(id);
+    const imgNode = document.getElementById(imgNodeId);
+
+    if (node) {
+      htmlToImage.toJpeg(node).then((dataUrl: string) => {
+        if (imgNode && imgNode.tagName === "IMG") {
+          const imageElem = imgNode as HTMLImageElement;
+
+          imageElem.src = dataUrl;
+        }
+      });
     }
   };
 
   return (
     <div className="mt-10 mb-20">
-      <div className="flex justify-between px-4 relative">
-        {handleBack && (
-          <div className="flex items-center">
-            <button className="btn btn-success" onClick={handleBack}>
-              <ArrowLeft /> Back to templates list
-            </button>
-          </div>
-        )}
+      <div className="relative">
         <div className="text-center">
           <h1 className="text-5xl font-bold">Your Tempotify List</h1>
           <p className="py-6">
             Tracks that you know and love are listed below:
           </p>
         </div>
-        <div className="flex items-center">
-          <button className="btn btn-success opacity-0" onClick={handleNext}>
-            Select templates <ArrowRight />
+        <div className="static w-full justify-start mt-4 lg:mt-0 lg:absolute lg:w-max top-1/3 left-4 -translate-y-1/2 flex items-center">
+          <button className="btn btn-success" onClick={handleBack}>
+            <ArrowLeft /> Back to templates list
           </button>
         </div>
       </div>
-      <div className="flex justify-center gap-8">
-        <div>
-          {/* {renderTemplateComponent(
+      <div className="flex justify-center items-center flex-col-reverse md:flex-row gap-8">
+        {/* {renderTemplateComponent(
+          selectedTemplate,
+          selectedMetric,
+          renderListTitle(selectedMetric, limit),
+          1,
+          renderTimeRange(selectedTimeRange),
+          topList
+        )} */}
+        <div className="w-0 h-0 overflow-hidden">
+          {renderTemplateComponent(
             selectedTemplate,
             selectedMetric,
             renderListTitle(selectedMetric, limit),
             1,
             renderTimeRange(selectedTimeRange),
             topList
-          )} */}
-          <PhotographyCard
-            titleStr={renderListTitle(selectedMetric, limit)}
-            volNo={1}
-            timeRangeStr={renderTimeRange(selectedTimeRange)}
-            topList={topList}
-            templateId={selectedTemplate.id}
-            selectedMetric={selectedMetric}
-          />
+          )}
         </div>
-        <div>
+        <div className="w-5/6 max-w-96 aspect-[9/16] relative">
+          <img
+            id="preview-display"
+            onLoad={() => setLoading(false)}
+            className={loading ? "hidden" : "block"}
+          />
+          {loading && (
+            <div className="h-full w-full border-primary border-1 rounded-lg">
+              <span className="loading loading-spinner loading-lg absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></span>
+            </div>
+          )}
+        </div>
+        <div className="w-max text-center md:text-left">
           <h2 className="text-xl font-bold mb-5">Customize your template: </h2>
           <div className="mb-4">
             <p className="mb-2">Top things to show:</p>

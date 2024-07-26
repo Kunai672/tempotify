@@ -4,7 +4,7 @@ import React from "react";
 export default function Footer() {
   return (
     <footer className="footer footer-center bg-base-200 text-base-content rounded p-10 border-t-2 border-primary">
-      <nav className="grid grid-flow-col gap-4">
+      <nav className="grid gap-4 grid-cols-2 md:grid-cols-4">
         <Link href="/about" className="link link-hover">
           About us
         </Link>

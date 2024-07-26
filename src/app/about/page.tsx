@@ -12,7 +12,7 @@ export default function AboutPage() {
           <div className="hero-content">
             <div className="text-left">
               <div className="flex flex-col items-center w-4/5 mx-auto mb-6">
-                <div className="w-3/6 mb-8 text-left">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
                   <h1 className="text-4xl font-bold mb-4 text-center">
                     About Tempotify
                   </h1>
@@ -22,7 +22,7 @@ export default function AboutPage() {
                     favorite Spotify tracks or artists.
                   </p>
                 </div>
-                <div className="w-3/6 mb-8 text-left">
+                <div className="w-full md:w-[30rem] mb-8 text-left">
                   <h2 className="text-2xl font-bold mb-4 text-center">
                     Motivation
                   </h2>
