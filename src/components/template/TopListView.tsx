@@ -9,6 +9,7 @@ import PhotographyCard from "./cards/photography/PhotographyCard";
 import * as htmlToImage from "html-to-image";
 import { useEffect, useState } from "react";
 import NoteCard from "./cards/note/NoteCard";
+import PastelPinkCard from "./cards/pastel-pink/PastelPinkCard";
 
 interface TopListViewProps {
   userData: any | null;
@@ -143,6 +144,17 @@ export default function TopListView(props: TopListViewProps) {
           selectedMetric={selectedMetric}
         />
       );
+    } else if (selectedTemplate.id === "pink-1") {
+      return (
+        <PastelPinkCard
+          titleStr={titleStr}
+          volNo={volNo}
+          timeRangeStr={timeRangeStr}
+          topList={topList}
+          templateId={selectedTemplate.id}
+          selectedMetric={selectedMetric}
+        />
+      );
     }
   };
 
@@ -238,7 +250,7 @@ export default function TopListView(props: TopListViewProps) {
               <option value={SpotifyTimeRange.long_term}>Last Year</option>
             </select>
           </div>
-          <div className="mb-4">
+          <div className="mb-4 flex justify-between gap-2">
             <button
               className="btn btn-primary"
               onClick={() =>
@@ -249,6 +261,20 @@ export default function TopListView(props: TopListViewProps) {
               }
             >
               Save as Image
+            </button>
+            <button
+              className="btn btn-neutral"
+              onClick={() => {
+                if (selectedTemplate.id) {
+                  setLoading(true);
+
+                  setTimeout(() => {
+                    generatePreview(selectedTemplate.id, "preview-display");
+                  }, 250);
+                }
+              }}
+            >
+              Refresh Preview
             </button>
           </div>
         </div>

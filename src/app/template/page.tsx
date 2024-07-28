@@ -21,7 +21,7 @@ export default function TemplatePage() {
 
   const [selectedMetric, setSelectedMetric] = useState<string>("artists");
   const [selectedTimeRange, setSelectedTimeRange] = useState<SpotifyTimeRange>(
-    SpotifyTimeRange.short_term
+    SpotifyTimeRange.long_term
   );
   const [limit, setLimit] = useState(10);
   const [offset, setOffset] = useState(0);
@@ -34,7 +34,7 @@ export default function TemplatePage() {
         src: "/images/templates/newspaper/template-image.jpg",
         alt: "Newspaper background",
       },
-      tags: ["News"],
+      tags: ["News", "Aesthetic"],
       id: "newspaper-1",
     },
     {
@@ -56,6 +56,16 @@ export default function TemplatePage() {
       },
       tags: ["Note", "Aesthetic", "Simple"],
       id: "note-1",
+    },
+    {
+      title: "Hot Pink",
+      desc: "Hot pink list for your top artists or tracks",
+      img: {
+        src: "/images/templates/hot-pink/template-image.jpg",
+        alt: "Hot Pink background",
+      },
+      tags: ["Pink", "Aesthetic", "Bubbly"],
+      id: "pink-1",
     },
   ]);
   const [viewIndex, setViewIndex] = useState(0);

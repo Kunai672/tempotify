@@ -5,6 +5,8 @@ import {
   Sacramento,
   Alice,
   Poppins,
+  Modak,
+  Fira_Sans,
 } from "next/font/google";
 
 export const roboto400 = Roboto({
@@ -49,6 +51,21 @@ export const poppins = Poppins({
 });
 
 export const poppins600 = Poppins({
+  weight: "600",
+  subsets: ["latin"],
+});
+
+export const modak = Modak({
+  weight: "400",
+  subsets: ["latin"],
+});
+
+export const fira_sans400 = Fira_Sans({
+  weight: "400",
+  subsets: ["latin"],
+});
+
+export const fira_sans600 = Fira_Sans({
   weight: "600",
   subsets: ["latin"],
 });
