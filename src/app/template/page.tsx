@@ -11,6 +11,8 @@ import { useUserContext } from "../../../public/utils/context/UserContext";
 import * as htmlToImage from "html-to-image";
 import downloadJS from "downloadjs";
 import Footer from "@/components/main/Footer";
+import { Bounce, ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 
 export default function TemplatePage() {
   const [accessToken, setAccessToken] = useState<string>("");
@@ -233,9 +235,43 @@ export default function TemplatePage() {
     const node = document.getElementById(id);
 
     if (node) {
-      htmlToImage.toJpeg(node).then(function (dataUrl) {
-        downloadJS(dataUrl, `${title}.jpeg`);
-      });
+      htmlToImage
+        .toJpeg(node)
+        .then(function (dataUrl) {
+          downloadJS(dataUrl, `${title}.jpeg`);
+          toast.success("Your image was saved successfully!", {
+            position: "top-right",
+            autoClose: 3000,
+            hideProgressBar: true,
+            closeOnClick: false,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: "colored",
+            transition: Bounce,
+          });
+          toast.info(
+            <div>
+              Did you enjoy Tempotify? Let me know via X!{" "}
+              <a href="https://x.com/philneildev" className="underline">
+                @philneildev
+              </a>{" "}
+              :D
+            </div>,
+            {
+              position: "top-right",
+              autoClose: 7000,
+              hideProgressBar: true,
+              closeOnClick: false,
+              pauseOnHover: true,
+              draggable: true,
+              progress: undefined,
+              theme: "colored",
+              transition: Bounce,
+            }
+          );
+        })
+        .catch((err) => console.error("Error occurred while exporting"));
     }
   };
 
@@ -300,6 +336,7 @@ export default function TemplatePage() {
             handleExportImg={exportToJpeg}
           />
         )}
+        <ToastContainer />
       </main>
       <Footer />
     </>
