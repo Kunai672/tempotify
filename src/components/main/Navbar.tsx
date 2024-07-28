@@ -36,6 +36,11 @@ export default function Navbar() {
           <li>
             <Link href="/about">About</Link>
           </li>
+          {userProfile && (
+            <li className="">
+              <Link href="/template">Templates</Link>
+            </li>
+          )}
           {userProfile ? (
             <>
               {userProfile.images.length > 0 ? (
