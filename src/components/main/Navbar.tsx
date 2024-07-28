@@ -70,7 +70,7 @@ export default function Navbar() {
               onClick={() => requestUserAuth()}
               className="btn btn-primary"
             >
-              Login
+              Connect
             </button>
           )}
         </ul>

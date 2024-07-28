@@ -50,7 +50,8 @@ export default function Home() {
                     ) {
                       router.push("/template");
                     } else {
-                      requestUserAuth();
+                      router.push("/onboarding");
+                      // requestUserAuth();
                     }
                   }}
                 >
