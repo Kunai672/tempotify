@@ -1,0 +1,42 @@
+{
+  "captured_at_commit": "df3d46c",
+  "captured_from": "impeccable detect --json src public",
+  "note": "Baseline detector output before the Tempotify impeccable design pass. Re-run after fixes; these three should be resolved or explicitly justified.",
+  "findings": [
+    {
+      "antipattern": "border-accent-on-rounded",
+      "name": "Border accent on rounded element",
+      "description": "Thick accent border on a rounded card \u2014 the border clashes with the rounded corners. Remove the border or the border-radius.",
+      "severity": "warning",
+      "category": "slop",
+      "file": "src/components/main/Footer.tsx",
+      "line": 6,
+      "snippet": "border-t-2"
+    },
+    {
+      "antipattern": "broken-image",
+      "name": "Broken or placeholder image",
+      "description": "<img> tags with empty src, missing src, or placeholder values ship as broken-image boxes. Use real images, generated assets, or remove the tag.",
+      "severity": "warning",
+      "category": "quality",
+      "file": "src/components/template/TopListView.tsx",
+      "line": 211,
+      "snippet": "<img id=\"preview-display\" onLoad={() => setLoading(false)} className={loading ?          :        } "
+    },
+    {
+      "antipattern": "design-system-color",
+      "name": "Color outside DESIGN.md",
+      "description": "A literal color is outside the DESIGN.md palette and sidecar tonal ramps. This may be legitimate, but it should be an intentional design-system addition rather than drift.",
+      "severity": "advisory",
+      "category": "quality",
+      "file": "src/components/template/cards/pastel-pink/PastelPinkCard.tsx",
+      "line": 37,
+      "snippet": "Undocumented color rgba(0, 0, 0, 0.45) is outside DESIGN.md colors",
+      "advisory": true,
+      "ignoreValue": "rgba(0, 0, 0, 0.45)",
+      "importedBy": [
+        "TopListView.tsx"
+      ]
+    }
+  ]
+}
