@@ -75,7 +75,7 @@ export default function PastelPinkCard(props: PastelPinkCardProps) {
                   const genres = Array.from(artist.genres || []) as string[];
 
                   return (
-                    <div className="mb-5">
+                    <div key={data.id || index} className="mb-5">
                       <div className="relative w-full">
                         <h4 className="text-center text-xl w-full text-[#FE2A92]">
                           <b className={modak.className}>{artist.name}</b>
@@ -105,7 +105,7 @@ export default function PastelPinkCard(props: PastelPinkCardProps) {
                   const track = data;
 
                   return (
-                    <div className="mb-5">
+                    <div key={track.id || index} className="mb-5">
                       <div className="relative w-full">
                         <h4 className="text-center text-xl w-full text-[#FE2A92]">
                           <b className={modak.className}>{track.name}</b>

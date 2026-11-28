@@ -2,53 +2,63 @@
 import Navbar from "@/components/main/Navbar";
 import Footer from "@/components/main/Footer";
 import Link from "next/link";
+import AmbientGlow from "@/components/slyte/AmbientGlow";
+import GlassCard from "@/components/slyte/GlassCard";
+import BadgePill from "@/components/slyte/BadgePill";
+import { Sparkles, Heart } from "lucide-react";
 
 export default function AboutPage() {
   return (
-    <>
+    <div className="min-h-screen bg-[#0a0a0a] text-[#ededed] flex flex-col font-sans relative overflow-hidden">
       <Navbar />
-      <main className="flex min-h-screen">
-        <div className="hero bg-base-200 min-h-screen">
-          <div className="hero-content">
-            <div className="text-left">
-              <div className="flex flex-col items-center w-4/5 mx-auto mb-6">
-                <div className="w-full md:w-[30rem] mb-8 text-left">
-                  <h1 className="text-4xl font-bold mb-4 text-center">
-                    About Tempotify
-                  </h1>
-                  <p className="text-lg">
-                    Welcome to Tempotify, made for Spotify enthusiasts! This app
-                    was made to easily create post-worthy top 10 lists for your
-                    favorite Spotify tracks or artists.
-                  </p>
-                </div>
-                <div className="w-full md:w-[30rem] mb-8 text-left">
-                  <h2 className="text-2xl font-bold mb-4 text-center">
-                    Motivation
-                  </h2>
-                  <p>
-                    One day, I came across one of my IG mutuals posting their
-                    top 10 track lists for the month using{" "}
-                    <Link
-                      target="_blank"
-                      href="https://receiptify.herokuapp.com/"
-                    >
-                      <span className="link">Receiptify by Michelle Liu.</span>
-                    </Link>
-                  </p>
-                  <p>
-                    {`I've checked it out and saw that it has two templates to
-                    choose from. I really love the design and idea behind it and
-                    wanted to extend upon it by adding new templates which gave
-                    birth to the idea for Tempotify.`}
-                  </p>
-                </div>
-              </div>
+
+      <main className="flex-1 flex items-center justify-center py-20 px-4 relative">
+        <AmbientGlow
+          color="emerald"
+          size="lg"
+          className="top-1/4 left-1/2 -translate-x-1/2 opacity-50"
+        />
+
+        <div className="max-w-2xl w-full relative z-10">
+          <GlassCard className="p-8 md:p-12 space-y-8">
+            <div className="text-center">
+              <BadgePill className="mb-4">
+                <Sparkles className="w-3.5 h-3.5 text-[#1DB954]" />
+                Behind The Project
+              </BadgePill>
+              <h1 className="font-display text-3xl md:text-5xl font-extrabold text-white tracking-tight">
+                About Tempotify
+              </h1>
+              <p className="mt-4 text-white/70 text-sm md:text-base leading-relaxed">
+                Welcome to Tempotify. Built specifically for music enthusiasts who want to transform their Spotify listening history into gorgeous, post-worthy artwork in seconds.
+              </p>
             </div>
-          </div>
+
+            <div className="pt-6 border-t border-white/[0.08] space-y-4">
+              <h2 className="text-xl font-bold text-white flex items-center gap-2">
+                <Heart className="w-4 h-4 text-[#1DB954]" />
+                The Motivation
+              </h2>
+              <p className="text-white/60 text-sm leading-relaxed">
+                Inspired by the viral cultural wave started by{" "}
+                <Link
+                  target="_blank"
+                  href="https://receiptify.herokuapp.com/"
+                  className="text-[#1DB954] underline hover:text-emerald-400"
+                >
+                  Receiptify by Michelle Liu
+                </Link>
+                . We loved the concept of physical music receipts and wanted to expand the idea into a full visual studio offering diverse aesthetic languages—from editorial newsprint to vintage instant film, memo pads, and dark cyber-glass receipts.
+              </p>
+              <p className="text-white/60 text-sm leading-relaxed">
+                Tempotify runs 100% client-side in your browser. Your Spotify listening data and access tokens never touch any external server.
+              </p>
+            </div>
+          </GlassCard>
         </div>
       </main>
+
       <Footer />
-    </>
+    </div>
   );
 }

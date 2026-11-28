@@ -19,27 +19,33 @@ export default function TemplateListView(props: TemplateListViewProps) {
   } = props;
 
   return (
-    <div className="mt-10 mb-20">
-      <div className="relative">
-        <div className="text-center">
-          <h1 className="text-5xl font-bold">Tempotify Templates</h1>
-          <p className="py-6">Pick a template below!</p>
+    <div className="mt-8 mb-20 max-w-6xl mx-auto px-4">
+      <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-10 pb-6 border-b border-white/[0.08]">
+        <div>
+          <h1 className="font-display text-3xl md:text-5xl font-extrabold text-white tracking-tight">
+            Select An Aesthetic
+          </h1>
+          <p className="text-white/60 text-sm mt-1">
+            Pick from our curated styles to render your Spotify listening history.
+          </p>
         </div>
-        <div className="static w-full justify-end mt-4 lg:mt-0 lg:absolute lg:w-max top-1/3 right-4 -translate-y-1/2 flex items-center">
+        <div>
           <button
-            className="btn btn-success disabled:cursor-not-allowed"
+            className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full bg-[#1DB954] text-black font-semibold text-sm tracking-tight transition-all duration-200 disabled:opacity-40 disabled:cursor-not-allowed hover:bg-[#1ed760] hover:shadow-[0_0_20px_rgba(29,185,84,0.4)]"
             onClick={() => {
               if (selectedTemplate) {
                 handleNext();
               }
             }}
-            disabled={!!!selectedTemplate}
+            disabled={!selectedTemplate}
           >
-            Create your list <ArrowRight />
+            <span>Continue to Preview</span>
+            <ArrowRight className="w-4 h-4" />
           </button>
         </div>
       </div>
-      <div className="max-w-96 md:max-w-[unset] w-full mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 items-center justify-center p-8 gap-4">
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
         {templates.map((template) => {
           const isSelected =
             selectedTemplate && selectedTemplate.id === template.id;
@@ -47,8 +53,10 @@ export default function TemplateListView(props: TemplateListViewProps) {
           return (
             <div
               key={template.id}
-              className={`w-full h-full hover:scale-105 cursor-pointer transition-all ease-in border-2 p-1 rounded-box ${
-                isSelected ? " border-primary" : "border-transparent"
+              className={`w-full h-full cursor-pointer transition-all duration-200 rounded-2xl p-1.5 ${
+                isSelected
+                  ? "ring-2 ring-[#1DB954] shadow-[0_0_30px_rgba(29,185,84,0.35)] scale-[1.02]"
+                  : "hover:scale-[1.01]"
               }`}
               onClick={() => onSelectTemplate(template)}
             >
