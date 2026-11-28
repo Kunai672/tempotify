@@ -1,4 +1,5 @@
 import SpotifyTimeRange from "../../../ts/enums/SpotifyTimeRange";
+import { getCache, setCache, buildCacheKey } from "../../../utils/cache";
 
 const getTopTracks = async (
   accessToken: string,
@@ -6,6 +7,10 @@ const getTopTracks = async (
   limit: number,
   offset: number
 ) => {
+  const cacheKey = buildCacheKey("top-tracks", accessToken.slice(-20), range, limit, offset);
+  const cached = getCache(cacheKey);
+  if (cached) return cached;
+
   const url = `https://api.spotify.com/v1/me/top/tracks?time_range=${range}&limit=${limit}&offset=${offset}`;
 
   const response = await fetch(url, {
@@ -15,6 +20,10 @@ const getTopTracks = async (
   });
 
   const data = await response.json();
+
+  if (data && data.items) {
+    setCache(cacheKey, data);
+  }
 
   return data;
 };

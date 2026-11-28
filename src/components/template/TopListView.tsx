@@ -75,6 +75,18 @@ export default function TopListView(props: TopListViewProps) {
     if (!renderRef.current) return;
 
     try {
+      // Wait for all images in the template to load
+      const images = renderRef.current.querySelectorAll("img");
+      await Promise.all(
+        Array.from(images).map((img) => {
+          if (img.complete) return Promise.resolve();
+          return new Promise((resolve) => {
+            img.onload = resolve;
+            img.onerror = resolve; // Continue even if image fails
+          });
+        })
+      );
+
       const dataUrl = await htmlToImage.toJpeg(renderRef.current, {
         quality: 0.95,
         pixelRatio: 2,
@@ -119,7 +131,7 @@ export default function TopListView(props: TopListViewProps) {
       </div>
 
       <div className="flex justify-center items-center flex-col-reverse lg:flex-row gap-10">
-        <div className="w-0 h-0 overflow-hidden">
+        <div className="fixed inset-0 -z-10 opacity-0 pointer-events-none">
           {TemplateComponent && (
             <TemplateComponent
               ref={renderRef}
