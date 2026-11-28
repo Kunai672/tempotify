@@ -4,10 +4,10 @@ import React, { useEffect, useState } from "react";
 import requestUserAuth from "../../../public/utils/spotify/auth/requestUserAuth";
 import { useUserContext } from "../../../public/utils/context/UserContext";
 import UserProfile from "../../../public/ts/types/UserProfile";
+import SpotifySVG from "../svg/SpotifySVG";
 
 export default function Navbar() {
   const [userProfile, setUserProfile] = useState<UserProfile | null>(null);
-
   const userCtx = useUserContext();
 
   useEffect(() => {
@@ -17,64 +17,73 @@ export default function Navbar() {
   }, [userCtx]);
 
   return (
-    <div className="navbar bg-base-100 border-b-2 border-primary">
-      <div className="flex-1">
-        <Link href="/">
-          <div className="flex items-center">
-            <div className="w-9 rounded-full overflow-hidden mr-2">
-              <img src="/images/assets/Tempotify_logo.png" />
-            </div>
-            <p className="text-xl font-bold">Tempotify</p>
+    <header className="sticky top-0 z-50 w-full border-b border-white/[0.08] bg-[#0a0a0a]/80 backdrop-blur-xl">
+      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+        {/* Brand Logo & Title */}
+        <Link href="/" className="flex items-center gap-2.5 group">
+          <div className="w-8 h-8 rounded-full overflow-hidden border border-white/10 p-0.5 group-hover:border-[#1DB954]/50 transition-colors">
+            <img
+              src="/images/assets/Tempotify_logo.png"
+              alt="Tempotify Logo"
+              className="w-full h-full object-cover rounded-full"
+            />
           </div>
+          <span className="font-display font-bold text-lg tracking-tight text-white group-hover:text-emerald-400 transition-colors">
+            Tempotify
+          </span>
         </Link>
-      </div>
-      <div className="flex-none">
-        <ul className="menu menu-horizontal px-1 items-center">
-          <li>
-            <Link href="/">Home</Link>
-          </li>
-          <li>
-            <Link href="/about">About</Link>
-          </li>
+
+        {/* Navigation Links & Action */}
+        <nav className="flex items-center gap-4 sm:gap-6">
+          <Link
+            href="/"
+            className="text-xs sm:text-sm font-medium text-white/70 hover:text-white transition-colors"
+          >
+            Home
+          </Link>
+          <Link
+            href="/about"
+            className="text-xs sm:text-sm font-medium text-white/70 hover:text-white transition-colors"
+          >
+            About
+          </Link>
           {userProfile && (
-            <li className="">
-              <Link href="/template">Templates</Link>
-            </li>
+            <Link
+              href="/template"
+              className="text-xs sm:text-sm font-medium text-white/70 hover:text-white transition-colors"
+            >
+              Studio
+            </Link>
           )}
+
           {userProfile ? (
-            <>
-              {userProfile.images.length > 0 ? (
-                <div className="bg-primary px-4 py-2 rounded-btn flex w-max items-center gap-2">
-                  <div className="avatar">
-                    <div className="w-8 rounded-full">
-                      <img src={userProfile.images[0].url} />
-                    </div>
-                  </div>
-                  <p className="text-primary-content">Logged in</p>
-                </div>
+            <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/[0.05] border border-white/10 backdrop-blur-md">
+              {userProfile.images && userProfile.images.length > 0 ? (
+                <img
+                  src={userProfile.images[0].url}
+                  alt={userProfile.display_name}
+                  className="w-6 h-6 rounded-full object-cover"
+                />
               ) : (
-                <div className="bg-primary px-4 py-2 rounded-btn flex w-max items-center gap-2">
-                  <div className="avatar placeholder">
-                    <div className="bg-neutral text-neutral-content w-8 rounded-full">
-                      <span className="text-xs">
-                        {userProfile.display_name[0].toUpperCase()}
-                      </span>
-                    </div>
-                  </div>
-                  <p className="text-primary-content">Logged in</p>
+                <div className="w-6 h-6 rounded-full bg-[#1DB954] text-black font-bold flex items-center justify-center text-xs">
+                  {userProfile.display_name?.[0]?.toUpperCase() || "U"}
                 </div>
               )}
-            </>
+              <span className="text-xs font-medium text-white truncate max-w-[100px]">
+                {userProfile.display_name}
+              </span>
+            </div>
           ) : (
             <button
               onClick={() => requestUserAuth()}
-              className="btn btn-primary"
+              className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1DB954] text-black font-semibold text-xs tracking-tight hover:bg-[#1ed760] hover:shadow-[0_0_20px_rgba(29,185,84,0.4)] transition-all duration-200 active:scale-95"
             >
-              Connect
+              <SpotifySVG width={16} height={16} />
+              <span>Connect</span>
             </button>
           )}
-        </ul>
+        </nav>
       </div>
-    </div>
+    </header>
   );
 }

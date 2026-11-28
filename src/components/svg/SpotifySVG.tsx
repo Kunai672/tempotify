@@ -1,17 +1,21 @@
 import React from "react";
 
 export default function SpotifySVG({
-  fill,
+  fill = "#1ED760",
   className,
+  width = 559,
+  height = 168,
 }: {
-  fill: string;
+  fill?: string;
   className?: string;
+  width?: number | string;
+  height?: number | string;
 }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      height="168px"
-      width="559px"
+      height={height}
+      width={width}
       version="1.1"
       viewBox="0 0 559 168"
       className={className}

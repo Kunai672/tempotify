@@ -30,6 +30,16 @@ export default function TemplatePage() {
 
   const [templates, setTemplates] = useState<any[]>([
     {
+      title: "Onyx Glass",
+      desc: "Futuristic dark glassmorphic receipt with electric emerald soundbars.",
+      img: {
+        src: "/images/assets/Tempotify_logo.png",
+        alt: "Onyx Glass background",
+      },
+      tags: ["Cyber", "Glass", "Flagship"],
+      id: "onyx-1",
+    },
+    {
       title: "Newspaper",
       desc: "Feature your top artists or tracks on a newspaper-styled template.",
       img: {

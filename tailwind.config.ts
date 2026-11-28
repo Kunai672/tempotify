@@ -13,6 +13,26 @@ const config: Config = {
   darkMode: "class",
   theme: {
     extend: {
+      fontFamily: {
+        sans: ['"DM Sans"', "Inter", "system-ui", "-apple-system", "sans-serif"],
+        display: ['"DM Sans"', "Inter", "sans-serif"],
+        heading: ['"DM Sans"', "sans-serif"],
+      },
+      colors: {
+        obsidian: {
+          DEFAULT: "#0a0a0a",
+          50: "#161616",
+          100: "#141414",
+          200: "#111111",
+          300: "#0e0e0e",
+          400: "#0a0a0a",
+        },
+        emerald: {
+          spotify: "#1DB954",
+          glow: "#1ed760",
+          dim: "rgba(29, 185, 84, 0.15)",
+        },
+      },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic":
@@ -22,7 +42,21 @@ const config: Config = {
   },
   plugins: [require("daisyui"), addVariablesForColors],
   daisyui: {
-    themes: ["forest"],
+    themes: [
+      {
+        forest: {
+          ...require("daisyui/src/theming/themes")["forest"],
+          primary: "#1DB954",
+          "primary-content": "#ffffff",
+          "base-100": "#0a0a0a",
+          "base-200": "#111111",
+          "base-300": "#161616",
+          "base-content": "#EDEDED",
+          neutral: "#141414",
+          "neutral-content": "#EDEDED",
+        },
+      },
+    ],
   },
 };
 

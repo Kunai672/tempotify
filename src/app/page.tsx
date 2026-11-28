@@ -1,328 +1,354 @@
 "use client";
+import React from "react";
 import Navbar from "@/components/main/Navbar";
 import Footer from "@/components/main/Footer";
-import Link from "next/link";
-import { FlipWords } from "@/components/aceternity/FlipWords";
-import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useUserContext } from "../../public/utils/context/UserContext";
 import { motion } from "framer-motion";
-
-const container = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.15 },
-  },
-};
-
-const item = {
-  hidden: { opacity: 0, y: 30 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: "easeOut" },
-  },
-};
-
-const templates = [
-  {
-    id: "newspaper-1",
-    title: "Newspaper",
-    desc: "Feature your top artists or tracks on a newspaper-styled template.",
-    img: "/images/templates/newspaper/template-image.jpg",
-    tags: ["News", "Aesthetic"],
-  },
-  {
-    id: "polaroid-1",
-    title: "Polaroid",
-    desc: "Polaroid wall for your top artists or tracks.",
-    img: "/images/templates/photography/template-image.jpg",
-    tags: ["Photography", "Aesthetic"],
-  },
-  {
-    id: "note-1",
-    title: "Note",
-    desc: "Apple-like note app aesthetic for your top artists or tracks.",
-    img: "/images/templates/note/template-image.jpg",
-    tags: ["Note", "Aesthetic", "Simple"],
-  },
-  {
-    id: "pink-1",
-    title: "Hot Pink",
-    desc: "Hot pink list for your top artists or tracks.",
-    img: "/images/templates/hot-pink/template-image.jpg",
-    tags: ["Pink", "Aesthetic", "Bubbly"],
-  },
-];
-
-const steps = [
-  {
-    num: "01",
-    title: "Connect Spotify",
-    desc: "Link your Spotify account so Tempotify can read your top tracks and artists.",
-  },
-  {
-    num: "02",
-    title: "Pick a Template",
-    desc: "Choose from Newspaper, Polaroid, Note, or Hot Pink — each with its own aesthetic.",
-  },
-  {
-    num: "03",
-    title: "Export & Share",
-    desc: "Preview your list, tweak the time range, and download it as a JPEG to post.",
-  },
-];
-
-const features = [
-  {
-    title: "Four Templates",
-    desc: "Newspaper, Polaroid, Note, and Hot Pink — each built for a different mood.",
-  },
-  {
-    title: "Your Actual Data",
-    desc: "Lists are generated from your real Spotify listening history, not placeholder content.",
-  },
-  {
-    title: "Any Time Range",
-    desc: "Filter by Last Month, Last 6 Months, or Last Year to match the moment.",
-  },
-  {
-    title: "One-Click Export",
-    desc: "Download your list as a JPEG and post it straight to your stories or feed.",
-  },
-];
+import ParticleCanvas from "@/components/slyte/ParticleCanvas";
+import AmbientGlow from "@/components/slyte/AmbientGlow";
+import BadgePill from "@/components/slyte/BadgePill";
+import PillButton from "@/components/slyte/PillButton";
+import GlassCard from "@/components/slyte/GlassCard";
+import HeroShowcase3D from "@/components/slyte/HeroShowcase3D";
+import BentoGrid from "@/components/slyte/BentoGrid";
+import SpotifySVG from "@/components/svg/SpotifySVG";
+import { ArrowRight, Disc, Download, SlidersHorizontal } from "lucide-react";
 
 export default function Home() {
-  const words = ["beautiful", "pretty", "aesthetic", "gorgeous", "catchy"];
-
   const router = useRouter();
   const userCtx = useUserContext();
 
+  const handleGetStarted = () => {
+    if (userCtx && userCtx.userProfile && userCtx.userProfile.id) {
+      router.push("/template");
+    } else {
+      router.push("/onboarding");
+    }
+  };
+
+  const templates = [
+    {
+      id: "onyx-1",
+      title: "Onyx Glass",
+      desc: "Dark glassmorphic card with emerald accents for your top 10.",
+      img: "/images/assets/Tempotify_logo.png",
+      badge: "New",
+      tags: ["Dark", "Glass"],
+    },
+    {
+      id: "newspaper-1",
+      title: "Newspaper",
+      desc: "Feature your top artists or tracks on a newspaper-styled template.",
+      img: "/images/templates/newspaper/template-image.jpg",
+      badge: "Editorial",
+      tags: ["News", "Aesthetic"],
+    },
+    {
+      id: "polaroid-1",
+      title: "Polaroid",
+      desc: "Polaroid wall for your top artists or tracks.",
+      img: "/images/templates/photography/template-image.jpg",
+      badge: "Photo",
+      tags: ["Photography", "Aesthetic"],
+    },
+    {
+      id: "note-1",
+      title: "Note",
+      desc: "Apple-like note app aesthetic for your top artists or tracks.",
+      img: "/images/templates/note/template-image.jpg",
+      badge: "Memo",
+      tags: ["Note", "Simple"],
+    },
+    {
+      id: "pink-1",
+      title: "Hot Pink",
+      desc: "Hot pink list for your top artists or tracks.",
+      img: "/images/templates/hot-pink/template-image.jpg",
+      badge: "Bubbly",
+      tags: ["Pink", "Aesthetic"],
+    },
+  ];
+
+  const steps = [
+    {
+      num: "01",
+      title: "Connect Spotify",
+      desc: "Sign in with your Spotify account so Tempotify can read your top artists and tracks.",
+      icon: <SpotifySVG width={24} height={24} fill="#1DB954" />,
+    },
+    {
+      num: "02",
+      title: "Pick a template & range",
+      desc: "Choose a template, toggle between Top Artists or Top Tracks, and pick Last Month, Last 6 Months, or Last Year.",
+      icon: <SlidersHorizontal className="w-6 h-6 text-[#1DB954]" />,
+    },
+    {
+      num: "03",
+      title: "Preview & export JPEG",
+      desc: "Check the live preview of your 540×960 card and download it as a JPEG to share.",
+      icon: <Download className="w-6 h-6 text-[#1DB954]" />,
+    },
+  ];
+
+  const highlights = [
+    { value: "5", label: "Aesthetic Templates" },
+    { value: "Top 10", label: "Artists or Tracks" },
+    { value: "3", label: "Spotify Time Ranges" },
+    { value: "JPEG", label: "9:16 Image Export" },
+  ];
+
   return (
-    <>
+    <div className="min-h-screen bg-[#0a0a0a] text-[#ededed] flex flex-col font-sans overflow-x-hidden selection:bg-[#1DB954]/30 selection:text-white">
       <Navbar />
-      <main className="flex flex-col">
-        <section className="hero bg-base-200 md:min-h-screen">
-          <div className="hero-content flex-col md:flex-row py-10">
-            <div className="text-center mt-[35%] mb-16 md:my-0 md:text-left grow w-full">
-              <div className="flex justify-center items-center px-4 mb-6">
-                <div className="text-4xl lg:text-6xl mx-auto">
-                  Create
-                  <FlipWords
-                    duration={2000}
-                    words={words}
-                    className="text-primary font-bold"
-                  />{" "}
-                  <br />
-                  Spotify lists in 30 seconds.
-                </div>
-              </div>
-              <div className="ml-4 flex justify-center md:justify-start">
-                <button
-                  className="btn btn-primary font-bold btn-lg"
-                  onClick={() => {
-                    if (
-                      userCtx &&
-                      userCtx.userProfile &&
-                      userCtx.userProfile.id
-                    ) {
-                      router.push("/template");
-                    } else {
-                      router.push("/onboarding");
-                    }
-                  }}
-                >
-                  Get Started
-                </button>
-              </div>
-            </div>
 
-            <div className="w-full flex justify-center">
-              <div className="mockup-phone border-primary h-auto min-w-60 w-1/2 md:w-4/5 md:max-w-72 lg:max-w-80">
-                <div className="camera"></div>
-                <div className="display">
-                  <div className="pt-5 px-3 bg-white">
-                    <img src="/images/templates/newspaper/template-image.jpg" alt="Newspaper template preview" />
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+      <main className="flex-1">
+        {/* 1. HERO SECTION */}
+        <section className="relative pt-16 pb-20 md:pt-24 md:pb-28 overflow-hidden">
+          <ParticleCanvas particleCount={38} />
 
-        <section className="py-20 bg-base-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <AmbientGlow
+            color="emerald"
+            size="xl"
+            className="top-[-120px] left-1/2 -translate-x-1/2 opacity-65"
+          />
+
+          <div className="max-w-6xl mx-auto px-4 relative z-10 text-center">
             <motion.div
-              variants={container}
-              initial="hidden"
-              animate="show"
-              className="text-center mb-16"
+              initial={{ opacity: 0, y: -12, filter: "blur(6px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             >
-              <h2 className="text-4xl font-bold mb-4">How Tempotify Works</h2>
-              <p className="text-lg text-base-content/70 max-w-2xl mx-auto">
-                Connect your Spotify, pick a template, and export your list as a
-                shareable image.
-              </p>
+              <BadgePill className="mb-6">
+                Same most played tracks, different aesthetics
+              </BadgePill>
+            </motion.div>
+
+            <motion.h1
+              initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-[1.06]"
+            >
+              Turn your Spotify top 10 into something{" "}
+              <span className="bg-gradient-to-r from-white via-[#1DB954] to-emerald-400 bg-clip-text text-transparent">
+                worth posting.
+              </span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-6 text-base sm:text-lg text-white/60 max-w-xl mx-auto leading-relaxed"
+            >
+              Connect your Spotify account, pick a template, choose your time range, and export your top artists or tracks as a JPEG.
+            </motion.p>
+
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.26, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-8 flex flex-wrap items-center justify-center gap-4"
+            >
+              <PillButton
+                variant="primary"
+                size="lg"
+                glow
+                onClick={handleGetStarted}
+                icon={<SpotifySVG width={18} height={18} fill="#000" />}
+                iconPosition="left"
+              >
+                Connect Spotify
+              </PillButton>
+
+              <PillButton
+                variant="glass"
+                size="lg"
+                href="#templates"
+                icon={<ArrowRight className="w-4 h-4 text-white/70" />}
+                iconPosition="right"
+              >
+                See Templates
+              </PillButton>
             </motion.div>
 
             <motion.div
-              variants={container}
-              initial="hidden"
-              animate="show"
-              className="grid grid-cols-1 md:grid-cols-3 gap-8"
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-12"
             >
-              {steps.map((step) => (
-                <motion.div
-                  key={step.num}
-                  variants={item}
-                  className="card card-compact bg-base-content text-base-content p-8 text-center hover:scale-[1.02] transition-transform duration-300"
-                >
-                  <div className="text-primary font-bold text-2xl mb-4">
-                    {step.num}
-                  </div>
-                  <h3 className="text-xl font-bold mb-3">{step.title}</h3>
-                  <p className="text-base-content/70">{step.desc}</p>
-                </motion.div>
-              ))}
+              <HeroShowcase3D />
             </motion.div>
           </div>
         </section>
 
-        <section className="py-20 bg-base-200">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              variants={container}
-              initial="hidden"
-              animate="show"
-              className="text-center mb-12"
-            >
-              <h2 className="text-4xl font-bold mb-4">Templates</h2>
-              <p className="text-lg text-base-content/70">
-                Pick the aesthetic that fits your taste.
-              </p>
-            </motion.div>
+        {/* 2. CAPABILITIES STRIP */}
+        <section className="border-y border-white/[0.08] bg-white/[0.015] backdrop-blur-md py-10 relative z-10">
+          <div className="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+            {highlights.map((item, idx) => (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ delay: idx * 0.06, duration: 0.4 }}
+                className="space-y-1"
+              >
+                <p className="font-display text-3xl md:text-4xl font-bold text-white tracking-tight">
+                  {item.value}
+                </p>
+                <p className="text-xs md:text-sm text-white/50">{item.label}</p>
+              </motion.div>
+            ))}
+          </div>
+        </section>
 
-            <motion.div
-              variants={container}
-              initial="hidden"
-              animate="show"
-              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6"
-            >
-              {templates.map((template) => (
-                <div
-                  key={template.id}
-                  className="group relative"
+        {/* 3. BENTO GRID */}
+        <BentoGrid />
+
+        {/* 4. TEMPLATES GALLERY */}
+        <section id="templates" className="py-20 relative overflow-hidden">
+          <AmbientGlow
+            color="emerald"
+            size="lg"
+            className="top-1/3 right-0 opacity-35"
+          />
+
+          <div className="max-w-6xl mx-auto px-4 relative z-10">
+            <div className="text-center max-w-2xl mx-auto mb-14">
+              <p className="text-xs font-mono uppercase tracking-widest text-[#1DB954] mb-3">
+                Templates
+              </p>
+              <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-white">
+                Pick a template
+              </h2>
+              <p className="mt-4 text-white/60 text-sm md:text-base">
+                More templates than Receiptify — choose the layout that fits your taste.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+              {templates.map((tpl, idx) => (
+                <GlassCard
+                  key={tpl.id}
+                  tiltOnHover
+                  delay={idx * 0.05}
+                  className="p-4 cursor-pointer"
+                  onClick={handleGetStarted}
                 >
-                  <div className="card card-compact bg-base-content text-base-content overflow-hidden hover:scale-[1.03] transition-transform duration-300">
-                    <figure className="w-full h-48 overflow-hidden">
+                  <div>
+                    <div className="relative aspect-square w-full rounded-xl overflow-hidden mb-4 bg-black/40 border border-white/10 group-hover:border-[#1DB954]/50 transition-colors">
                       <img
-                        src={template.img}
-                        alt={template.title}
-                        className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                        src={tpl.img}
+                        alt={tpl.title}
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                    </figure>
-                    <div className="card-body p-4">
-                      <h3 className="card-title font-bold">{template.title}</h3>
-                      <p className="text-sm text-base-content/70 mb-3">
-                        {template.desc}
-                      </p>
-                      <div className="flex gap-2">
-                        {template.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className="badge badge-outline text-xs px-2 py-1"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
+                      <span className="absolute top-2.5 right-2.5 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-md text-white border border-white/20">
+                        {tpl.badge}
+                      </span>
                     </div>
+
+                    <h3 className="font-bold text-base text-white group-hover:text-[#1DB954] transition-colors">
+                      {tpl.title}
+                    </h3>
+                    <p className="text-xs text-white/60 mt-1 line-clamp-2">
+                      {tpl.desc}
+                    </p>
                   </div>
-                </div>
+
+                  <div className="mt-4 pt-3 border-t border-white/[0.06] flex items-center justify-between text-[11px] text-white/50">
+                    <span className="font-mono">{tpl.tags.join(" • ")}</span>
+                    <span className="text-[#1DB954] font-medium group-hover:translate-x-0.5 transition-transform">
+                      Use →
+                    </span>
+                  </div>
+                </GlassCard>
               ))}
-            </motion.div>
+            </div>
           </div>
         </section>
 
-        <section className="py-20 bg-base-100">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <motion.div
-              variants={container}
-              initial="hidden"
-              animate="show"
-              className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center"
-            >
-              <div>
-                <h2 className="text-4xl font-bold mb-6">
-                  Built for Spotify enthusiasts
-                </h2>
-                <ul className="space-y-4">
-                  {features.map((feature) => (
-                    <li key={feature.title} className="flex items-start gap-3">
-                      <div className="w-6 h-6 rounded-full bg-primary text-black flex-shrink-0 shrink-0 text-center font-bold leading-6">
-                        •
-                      </div>
-                      <div>
-                        <h3 className="font-bold text-base mb-1">{feature.title}</h3>
-                        <p className="text-base-content/70 text-sm">
-                          {feature.desc}
-                        </p>
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="hidden md:block">
-                <div className="mockup-phone border-primary h-auto w-full max-w-72 mx-auto">
-                  <div className="camera"></div>
-                  <div className="display">
-                    <div className="pt-5 px-3 bg-white">
-                      <img src="/images/templates/hot-pink/template-image.jpg" alt="Hot Pink template preview" />
-                    </div>
+        {/* 5. 3-STEP WORKFLOW */}
+        <section className="py-20 border-t border-white/[0.08] relative bg-white/[0.01]">
+          <div className="max-w-6xl mx-auto px-4">
+            <div className="text-center max-w-2xl mx-auto mb-16">
+              <p className="text-xs font-mono uppercase tracking-widest text-[#1DB954] mb-3">
+                How it works
+              </p>
+              <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-white">
+                Three steps to export
+              </h2>
+              <p className="mt-3 text-white/60 text-sm md:text-base">
+                Connect your Spotify, pick a template, and save your list as a JPEG.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {steps.map((st, idx) => (
+                <GlassCard key={st.num} className="p-8" delay={idx * 0.08}>
+                  <div>
+                    <span className="font-mono text-3xl font-extrabold text-white/15 block mb-4">
+                      {st.num}
+                    </span>
+                    <div className="mb-4">{st.icon}</div>
+                    <h3 className="text-xl font-bold text-white mb-2">{st.title}</h3>
+                    <p className="text-xs md:text-sm text-white/60 leading-relaxed">
+                      {st.desc}
+                    </p>
                   </div>
-                </div>
-              </div>
-            </motion.div>
+                </GlassCard>
+              ))}
+            </div>
           </div>
         </section>
 
-        <section className="py-24 bg-base-200">
-          <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        {/* 6. CTA BANNER */}
+        <section className="py-24 relative overflow-hidden">
+          <AmbientGlow
+            color="emerald"
+            size="xl"
+            className="bottom-0 left-1/2 -translate-x-1/2 opacity-45"
+          />
+
+          <div className="max-w-4xl mx-auto px-4 relative z-10">
             <motion.div
-              variants={container}
-              initial="hidden"
-              animate="show"
-              className="bg-primary rounded-2xl p-10 md:p-16 text-base-content"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ type: "spring", stiffness: 220, damping: 24 }}
+              className="rounded-3xl border border-white/15 bg-gradient-to-b from-white/[0.05] to-white/[0.02] backdrop-blur-2xl p-10 md:p-16 text-center relative overflow-hidden shadow-2xl"
             >
-              <h2 className="text-3xl font-bold mb-4">
+              <BadgePill className="mb-6" icon={<Disc className="w-3.5 h-3.5 text-[#1DB954]" />}>
+                Top Artists & Top Tracks
+              </BadgePill>
+
+              <h2 className="font-display text-3xl md:text-5xl font-extrabold text-white tracking-tight">
                 Ready to make your list?
               </h2>
-              <p className="text-lg mb-8 max-w-lg mx-auto opacity-90">
-                Connect your Spotify account and create your first aesthetic
-                playlist image in under a minute.
+
+              <p className="mt-4 text-white/60 text-sm md:text-base max-w-lg mx-auto">
+                Connect your Spotify account and export your first top 10 image.
               </p>
-              <button
-                className="btn btn-primary font-bold btn-lg"
-                onClick={() => {
-                  if (
-                    userCtx &&
-                    userCtx.userProfile &&
-                    userCtx.userProfile.id
-                  ) {
-                    router.push("/template");
-                  } else {
-                    router.push("/onboarding");
-                  }
-                }}
-              >
-                Get Started
-              </button>
+
+              <div className="mt-8 flex justify-center">
+                <PillButton
+                  variant="primary"
+                  size="lg"
+                  glow
+                  onClick={handleGetStarted}
+                  icon={<SpotifySVG width={20} height={20} fill="#000" />}
+                >
+                  Get Started
+                </PillButton>
+              </div>
             </motion.div>
           </div>
         </section>
       </main>
+
       <Footer />
-    </>
+    </div>
   );
 }
