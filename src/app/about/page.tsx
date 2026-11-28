@@ -51,7 +51,7 @@ export default function AboutPage() {
                 . We loved the concept of physical music receipts and wanted to expand the idea into a full visual studio offering diverse aesthetic languages—from editorial newsprint to vintage instant film, memo pads, and dark cyber-glass receipts.
               </p>
               <p className="text-white/60 text-sm leading-relaxed">
-                Tempotify runs 100% client-side in your browser. Your Spotify listening data and access tokens never touch any external server.
+                Tempotify lets you connect your Spotify account, pick a template, choose Top Artists or Top Tracks across Last Month, Last 6 Months, or Last Year, and export your list as a JPEG image to share.
               </p>
             </div>
           </GlassCard>

@@ -1,7 +1,7 @@
 import React from "react";
 import SpotifySVG from "@/components/svg/SpotifySVG";
 import dateFormat from "dateformat";
-import { Disc3, Sparkles } from "lucide-react";
+import { Disc3 } from "lucide-react";
 
 interface OnyxCardProps {
   titleStr: string;
@@ -31,17 +31,17 @@ export default function OnyxCard(props: OnyxCardProps) {
       <div className="relative z-10 flex items-center justify-between pb-4 border-b border-white/[0.08]">
         <div className="flex items-center gap-2.5">
           <div className="h-7 w-7 rounded-full bg-[#1DB954] flex items-center justify-center text-black font-bold">
-            <Disc3 className="w-4 h-4 animate-spin [animation-duration:10s]" />
+            <Disc3 className="w-4 h-4" />
           </div>
           <span className="font-bold text-sm tracking-widest text-white uppercase">
-            Tempotify // Onyx
+            Tempotify
           </span>
         </div>
         <div className="flex items-center gap-2">
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-white/70">
+          <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-white/[0.06] border border-white/10 text-white/70">
             {dateFormat(new Date(), "mmm dd, yyyy")}
           </span>
-          <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 font-semibold">
+          <span className="text-[10px] font-mono px-2.5 py-0.5 rounded-full bg-[#1DB954]/10 border border-[#1DB954]/20 text-[#1DB954] font-semibold">
             VOL. {volNo}
           </span>
         </div>
@@ -49,10 +49,9 @@ export default function OnyxCard(props: OnyxCardProps) {
 
       {/* Main Title Banner */}
       <div className="relative z-10 mt-6 mb-4">
-        <div className="inline-flex items-center gap-1.5 text-[11px] font-mono text-[#1DB954] mb-1">
-          <Sparkles className="w-3 h-3" />
-          <span>{timeRangeStr}</span>
-        </div>
+        <p className="text-xs font-mono text-[#1DB954] uppercase tracking-wider mb-1">
+          {timeRangeStr}
+        </p>
         <h2 className="text-3xl font-extrabold tracking-tight text-white uppercase">
           {titleStr}
         </h2>
@@ -63,21 +62,24 @@ export default function OnyxCard(props: OnyxCardProps) {
         {topList.slice(0, 10).map((item, index) => {
           const rank = index + 1 < 10 ? `0${index + 1}` : `${index + 1}`;
           const isTrack = selectedMetric === "tracks";
-          const title = isTrack ? item.name : item.name;
+          const title = item.name;
           const subtitle = isTrack
-            ? item.artists?.map((a: any) => a.name).join(", ")
-            : item.genres?.slice(0, 2).join(" • ") || "Artist";
-          const imageUrl = isTrack
-            ? item.album?.images?.[1]?.url || item.album?.images?.[0]?.url
-            : item.images?.[1]?.url || item.images?.[0]?.url;
+            ? Array.isArray(item.artists)
+              ? item.artists.join(", ")
+              : ""
+            : Array.isArray(item.genres) && item.genres.length > 0
+              ? item.genres.join(" • ")
+              : "Artist";
+          const imageUrl = item.imgUrl || "";
+          const rightMeta = isTrack ? item.duration : "";
 
           return (
             <div
               key={item.id || index}
-              className="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] backdrop-blur-md"
+              className="flex items-center justify-between p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06]"
             >
               <div className="flex items-center gap-3 overflow-hidden">
-                <span className="font-mono text-xs font-bold text-emerald-400/80 w-5 text-right">
+                <span className="font-mono text-xs font-bold text-[#1DB954]/80 w-5 text-right shrink-0">
                   {rank}
                 </span>
 
@@ -90,40 +92,35 @@ export default function OnyxCard(props: OnyxCardProps) {
                 )}
 
                 <div className="truncate">
-                  <p className="font-semibold text-xs text-white truncate max-w-[280px]">
+                  <p className="font-semibold text-xs text-white truncate max-w-[270px]">
                     {title}
                   </p>
-                  <p className="text-[10px] text-white/50 truncate max-w-[280px] mt-0.5">
-                    {subtitle}
-                  </p>
+                  {subtitle && (
+                    <p className="text-[10px] text-white/50 truncate max-w-[270px] mt-0.5">
+                      {subtitle}
+                    </p>
+                  )}
                 </div>
               </div>
 
-              {/* Graphic Soundbars or popularity indicator */}
-              <div className="shrink-0 flex items-center gap-1 pl-2">
-                <span className="w-0.5 h-3 bg-emerald-500/40 rounded-full" />
-                <span className="w-0.5 h-5 bg-emerald-400 rounded-full" />
-                <span className="w-0.5 h-2 bg-emerald-500/60 rounded-full" />
-                <span className="w-0.5 h-4 bg-emerald-400/80 rounded-full" />
-              </div>
+              {rightMeta && (
+                <span className="shrink-0 pl-2 font-mono text-[11px] text-white/50">
+                  {rightMeta}
+                </span>
+              )}
             </div>
           );
         })}
       </div>
 
-      {/* Cyber Digital Receipt Footer */}
+      {/* Footer */}
       <div className="relative z-10 pt-4 mt-auto border-t border-white/[0.08] flex items-center justify-between text-xs text-white/60">
         <div className="flex items-center gap-2">
-          <SpotifySVG width={20} height={20} fill="#1DB954" />
-          <span className="font-medium text-white/80">Spotify Listening History</span>
+          <SpotifySVG width={84} height={25} fill="#1DB954" />
         </div>
-
-        <div className="flex items-center gap-4 font-mono text-[11px]">
-          <span className="text-white/40">tempotify.app</span>
-          <span className="px-2 py-0.5 rounded bg-white/[0.06] text-emerald-400 border border-white/10">
-            LOSSLESS
-          </span>
-        </div>
+        <span className="font-mono text-[11px] text-white/50">
+          tempotify.app
+        </span>
       </div>
     </div>
   );

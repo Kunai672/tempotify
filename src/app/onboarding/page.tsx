@@ -55,7 +55,7 @@ export default function OnboardingPage() {
                   Connect Spotify
                 </h3>
                 <p className="text-white/60 text-xs mt-2 leading-relaxed">
-                  Tempotify links directly to your Spotify profile via official OAuth. Data is never shared or stored remotely.{" "}
+                  Tempotify links to your Spotify account via Spotify OAuth so it can fetch your top artists and tracks.{" "}
                   <Info
                     className="w-3.5 h-3.5 inline-block text-[#1DB954] cursor-pointer ml-1"
                     data-tooltip-id="step-1-tooltip"
@@ -116,7 +116,7 @@ export default function OnboardingPage() {
                   Export & Share
                 </h3>
                 <p className="text-white/60 text-xs mt-2 leading-relaxed">
-                  Choose Top Tracks or Top Artists, tweak the timeframe, and download pixel-perfect JPEGs in 1-click.
+                  Choose Top Tracks or Top Artists, pick a time range, and download a JPEG image ready to share.
                 </p>
               </div>
             </GlassCard>

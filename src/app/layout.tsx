@@ -4,8 +4,8 @@ import UserContextProvider from "../../public/utils/context/UserContext";
 import AccessTokenChecker from "@/components/root/AccessTokenChecker";
 
 export const metadata: Metadata = {
-  title: "Tempotify | Your Spotify Listening Aesthetic",
-  description: "Same most played tracks, futuristic Slyte-inspired aesthetic.",
+  title: "Tempotify",
+  description: "Same most played tracks, different aesthetics.",
 };
 
 export default function RootLayout({

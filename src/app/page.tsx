@@ -2,7 +2,6 @@
 import React from "react";
 import Navbar from "@/components/main/Navbar";
 import Footer from "@/components/main/Footer";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useUserContext } from "../../public/utils/context/UserContext";
 import { motion } from "framer-motion";
@@ -14,7 +13,7 @@ import GlassCard from "@/components/slyte/GlassCard";
 import HeroShowcase3D from "@/components/slyte/HeroShowcase3D";
 import BentoGrid from "@/components/slyte/BentoGrid";
 import SpotifySVG from "@/components/svg/SpotifySVG";
-import { ArrowRight, Sparkles, Disc, Shield, Download, Music2 } from "lucide-react";
+import { ArrowRight, Disc, Download, SlidersHorizontal } from "lucide-react";
 
 export default function Home() {
   const router = useRouter();
@@ -32,15 +31,15 @@ export default function Home() {
     {
       id: "onyx-1",
       title: "Onyx Glass",
-      desc: "Futuristic dark glassmorphic receipt with electric emerald soundbars.",
+      desc: "Dark glassmorphic card with emerald accents for your top 10.",
       img: "/images/assets/Tempotify_logo.png",
-      badge: "Flagship",
-      tags: ["Cyber", "Glass", "Modern"],
+      badge: "New",
+      tags: ["Dark", "Glass"],
     },
     {
       id: "newspaper-1",
       title: "Newspaper",
-      desc: "Classic editorial newsprint layout with vintage typography headlines.",
+      desc: "Feature your top artists or tracks on a newspaper-styled template.",
       img: "/images/templates/newspaper/template-image.jpg",
       badge: "Editorial",
       tags: ["News", "Aesthetic"],
@@ -48,55 +47,55 @@ export default function Home() {
     {
       id: "polaroid-1",
       title: "Polaroid",
-      desc: "Retro instant film roll stack for your favorite artists and songs.",
+      desc: "Polaroid wall for your top artists or tracks.",
       img: "/images/templates/photography/template-image.jpg",
-      badge: "Analog",
-      tags: ["Photography", "Film"],
+      badge: "Photo",
+      tags: ["Photography", "Aesthetic"],
     },
     {
       id: "note-1",
       title: "Note",
-      desc: "Apple-like lined notepad memo with handwritten yellow paper texture.",
+      desc: "Apple-like note app aesthetic for your top artists or tracks.",
       img: "/images/templates/note/template-image.jpg",
-      badge: "Tactile",
+      badge: "Memo",
       tags: ["Note", "Simple"],
     },
     {
       id: "pink-1",
       title: "Hot Pink",
-      desc: "Bubbly Y2K aesthetic with punchy hot pink strokes and cream paper.",
+      desc: "Hot pink list for your top artists or tracks.",
       img: "/images/templates/hot-pink/template-image.jpg",
-      badge: "Y2K",
-      tags: ["Pink", "Bubbly"],
+      badge: "Bubbly",
+      tags: ["Pink", "Aesthetic"],
     },
   ];
 
   const steps = [
     {
       num: "01",
-      title: "Authenticate Spotify",
-      desc: "Securely link your Spotify account in one click. All data remains in your browser.",
+      title: "Connect Spotify",
+      desc: "Sign in with your Spotify account so Tempotify can read your top artists and tracks.",
       icon: <SpotifySVG width={24} height={24} fill="#1DB954" />,
     },
     {
       num: "02",
-      title: "Select Your Aesthetic",
-      desc: "Choose between Onyx Glass, Newspaper, Polaroid, Note, or Hot Pink.",
-      icon: <Disc className="w-6 h-6 text-[#1DB954]" />,
+      title: "Pick a template & range",
+      desc: "Choose a template, toggle between Top Artists or Top Tracks, and pick Last Month, Last 6 Months, or Last Year.",
+      icon: <SlidersHorizontal className="w-6 h-6 text-[#1DB954]" />,
     },
     {
       num: "03",
-      title: "Export & Post",
-      desc: "Download lossless, crisp JPEG images ready for Instagram Stories and feeds.",
+      title: "Preview & export JPEG",
+      desc: "Check the live preview of your 540×960 card and download it as a JPEG to share.",
       icon: <Download className="w-6 h-6 text-[#1DB954]" />,
     },
   ];
 
-  const stats = [
-    { number: "100k+", label: "Cards Rendered" },
-    { number: "5", label: "Unique Design Languages" },
-    { number: "0%", label: "Data Stored (100% Private)" },
-    { number: "< 30s", label: "Time to Post" },
+  const highlights = [
+    { value: "5", label: "Aesthetic Templates" },
+    { value: "Top 10", label: "Artists or Tracks" },
+    { value: "3", label: "Spotify Time Ranges" },
+    { value: "JPEG", label: "9:16 Image Export" },
   ];
 
   return (
@@ -104,60 +103,52 @@ export default function Home() {
       <Navbar />
 
       <main className="flex-1">
-        {/* ============================================================== */}
-        {/* 1. HERO SECTION (Slyte 3D Perspective + Particle Canvas)       */}
-        {/* ============================================================== */}
+        {/* 1. HERO SECTION */}
         <section className="relative pt-16 pb-20 md:pt-24 md:pb-28 overflow-hidden">
-          {/* Canvas particles */}
-          <ParticleCanvas particleCount={40} />
+          <ParticleCanvas particleCount={38} />
 
-          {/* Ambient Diffuse Background Glows */}
           <AmbientGlow
             color="emerald"
             size="xl"
-            className="top-[-100px] left-1/2 -translate-x-1/2 opacity-70"
+            className="top-[-120px] left-1/2 -translate-x-1/2 opacity-65"
           />
 
           <div className="max-w-6xl mx-auto px-4 relative z-10 text-center">
-            {/* Top Badge Pill */}
             <motion.div
-              initial={{ opacity: 0, y: -20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
+              initial={{ opacity: 0, y: -12, filter: "blur(6px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
             >
-              <BadgePill className="mb-6 cursor-pointer" icon={<Sparkles className="w-3.5 h-3.5 text-[#1DB954]" />}>
-                Your Spotify Listening Aesthetic Built In Seconds
+              <BadgePill className="mb-6">
+                Same most played tracks, different aesthetics
               </BadgePill>
             </motion.div>
 
-            {/* Main Headline */}
             <motion.h1
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-[1.08]"
+              initial={{ opacity: 0, y: 20, filter: "blur(8px)" }}
+              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
+              transition={{ duration: 0.65, delay: 0.08, ease: [0.16, 1, 0.3, 1] }}
+              className="font-display text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-[1.06]"
             >
-              Your music taste, elevated to{" "}
+              Turn your Spotify top 10 into something{" "}
               <span className="bg-gradient-to-r from-white via-[#1DB954] to-emerald-400 bg-clip-text text-transparent">
-                pure art.
+                worth posting.
               </span>
             </motion.h1>
 
-            {/* Subtitle */}
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="mt-6 text-base sm:text-lg md:text-xl text-white/60 max-w-2xl mx-auto leading-relaxed"
+              transition={{ duration: 0.6, delay: 0.18, ease: [0.16, 1, 0.3, 1] }}
+              className="mt-6 text-base sm:text-lg text-white/60 max-w-xl mx-auto leading-relaxed"
             >
-              Turn your heavy rotation into bespoke social media artwork. Multiple aesthetic templates, flexible time ranges, and instant high-res JPEG export.
+              Connect your Spotify account, pick a template, choose your time range, and export your top artists or tracks as a JPEG.
             </motion.p>
 
-            {/* Action Buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
+              transition={{ duration: 0.6, delay: 0.26, ease: [0.16, 1, 0.3, 1] }}
               className="mt-8 flex flex-wrap items-center justify-center gap-4"
             >
               <PillButton
@@ -168,25 +159,24 @@ export default function Home() {
                 icon={<SpotifySVG width={18} height={18} fill="#000" />}
                 iconPosition="left"
               >
-                Connect Spotify Free
+                Connect Spotify
               </PillButton>
 
               <PillButton
                 variant="glass"
                 size="lg"
                 href="#templates"
-                icon={<ArrowRight className="w-4 h-4 text-white/60" />}
+                icon={<ArrowRight className="w-4 h-4 text-white/70" />}
                 iconPosition="right"
               >
-                Browse Aesthetics
+                See Templates
               </PillButton>
             </motion.div>
 
-            {/* 3D Perspective Showcase */}
             <motion.div
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.75, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
               className="mt-12"
             >
               <HeroShowcase3D />
@@ -194,57 +184,58 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ============================================================== */}
-        {/* 2. STATS TICKER BAR (Slyte Numbers Section)                    */}
-        {/* ============================================================== */}
+        {/* 2. CAPABILITIES STRIP */}
         <section className="border-y border-white/[0.08] bg-white/[0.015] backdrop-blur-md py-10 relative z-10">
           <div className="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            {stats.map((st, idx) => (
-              <div key={idx} className="space-y-1">
+            {highlights.map((item, idx) => (
+              <motion.div
+                key={item.label}
+                initial={{ opacity: 0, y: 12 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.4 }}
+                transition={{ delay: idx * 0.06, duration: 0.4 }}
+                className="space-y-1"
+              >
                 <p className="font-display text-3xl md:text-4xl font-bold text-white tracking-tight">
-                  {st.number}
+                  {item.value}
                 </p>
-                <p className="text-xs md:text-sm text-white/50">{st.label}</p>
-              </div>
+                <p className="text-xs md:text-sm text-white/50">{item.label}</p>
+              </motion.div>
             ))}
           </div>
         </section>
 
-        {/* ============================================================== */}
-        {/* 3. BENTO GRID (Slyte Feature Showcase)                         */}
-        {/* ============================================================== */}
+        {/* 3. BENTO GRID */}
         <BentoGrid />
 
-        {/* ============================================================== */}
-        {/* 4. TEMPLATE GALLERY SHOWCASE ("Exhibition Gallery")            */}
-        {/* ============================================================== */}
+        {/* 4. TEMPLATES GALLERY */}
         <section id="templates" className="py-20 relative overflow-hidden">
           <AmbientGlow
             color="emerald"
             size="lg"
-            className="top-1/3 right-0 opacity-40"
+            className="top-1/3 right-0 opacity-35"
           />
 
           <div className="max-w-6xl mx-auto px-4 relative z-10">
             <div className="text-center max-w-2xl mx-auto mb-14">
-              <BadgePill className="mb-4">
-                <Disc className="w-3.5 h-3.5 text-[#1DB954]" />
-                Curated Aesthetics
-              </BadgePill>
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white">
-                Choose Your Vibe
+              <p className="text-xs font-mono uppercase tracking-widest text-[#1DB954] mb-3">
+                Templates
+              </p>
+              <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-white">
+                Pick a template
               </h2>
               <p className="mt-4 text-white/60 text-sm md:text-base">
-                Whether you prefer raw tactile paper or obsidian cyber-glass, each template is calibrated for social shareability.
+                More templates than Receiptify — choose the layout that fits your taste.
               </p>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
-              {templates.map((tpl) => (
+              {templates.map((tpl, idx) => (
                 <GlassCard
                   key={tpl.id}
                   tiltOnHover
-                  className="p-4 flex flex-col justify-between cursor-pointer"
+                  delay={idx * 0.05}
+                  className="p-4 cursor-pointer"
                   onClick={handleGetStarted}
                 >
                   <div>
@@ -254,12 +245,12 @@ export default function Home() {
                         alt={tpl.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <span className="absolute top-2.5 right-2.5 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-md text-white border border-white/20">
+                      <span className="absolute top-2.5 right-2.5 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-md text-white border border-white/20">
                         {tpl.badge}
                       </span>
                     </div>
 
-                    <h3 className="font-bold text-base text-white group-hover:text-emerald-400 transition-colors">
+                    <h3 className="font-bold text-base text-white group-hover:text-[#1DB954] transition-colors">
                       {tpl.title}
                     </h3>
                     <p className="text-xs text-white/60 mt-1 line-clamp-2">
@@ -279,63 +270,66 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ============================================================== */}
-        {/* 5. 3-STEP WORKFLOW                                             */}
-        {/* ============================================================== */}
+        {/* 5. 3-STEP WORKFLOW */}
         <section className="py-20 border-t border-white/[0.08] relative bg-white/[0.01]">
           <div className="max-w-6xl mx-auto px-4">
             <div className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-xs font-mono uppercase tracking-widest text-[#1DB954]">
-                Streamlined Flow
-              </span>
-              <h2 className="text-3xl md:text-5xl font-bold tracking-tight text-white mt-2">
-                Three Simple Steps
+              <p className="text-xs font-mono uppercase tracking-widest text-[#1DB954] mb-3">
+                How it works
+              </p>
+              <h2 className="font-display text-3xl md:text-5xl font-bold tracking-tight text-white">
+                Three steps to export
               </h2>
               <p className="mt-3 text-white/60 text-sm md:text-base">
-                From connection to Instagram story in under thirty seconds.
+                Connect your Spotify, pick a template, and save your list as a JPEG.
               </p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {steps.map((st) => (
-                <GlassCard key={st.num} className="p-8 relative">
-                  <span className="font-mono text-3xl font-extrabold text-white/15 block mb-4">
-                    {st.num}
-                  </span>
-                  <div className="mb-4">{st.icon}</div>
-                  <h3 className="text-xl font-bold text-white mb-2">{st.title}</h3>
-                  <p className="text-xs md:text-sm text-white/60 leading-relaxed">
-                    {st.desc}
-                  </p>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {steps.map((st, idx) => (
+                <GlassCard key={st.num} className="p-8" delay={idx * 0.08}>
+                  <div>
+                    <span className="font-mono text-3xl font-extrabold text-white/15 block mb-4">
+                      {st.num}
+                    </span>
+                    <div className="mb-4">{st.icon}</div>
+                    <h3 className="text-xl font-bold text-white mb-2">{st.title}</h3>
+                    <p className="text-xs md:text-sm text-white/60 leading-relaxed">
+                      {st.desc}
+                    </p>
+                  </div>
                 </GlassCard>
               ))}
             </div>
           </div>
         </section>
 
-        {/* ============================================================== */}
-        {/* 6. CALL TO ACTION BANNER                                       */}
-        {/* ============================================================== */}
+        {/* 6. CTA BANNER */}
         <section className="py-24 relative overflow-hidden">
           <AmbientGlow
             color="emerald"
             size="xl"
-            className="bottom-0 left-1/2 -translate-x-1/2 opacity-50"
+            className="bottom-0 left-1/2 -translate-x-1/2 opacity-45"
           />
 
           <div className="max-w-4xl mx-auto px-4 relative z-10">
-            <div className="rounded-3xl border border-white/15 bg-gradient-to-b from-white/[0.06] to-white/[0.02] backdrop-blur-2xl p-10 md:p-16 text-center relative overflow-hidden shadow-2xl">
-              <BadgePill className="mb-6">
-                <Music2 className="w-3.5 h-3.5 text-[#1DB954]" />
-                Zero Setup • Instant Export
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ type: "spring", stiffness: 220, damping: 24 }}
+              className="rounded-3xl border border-white/15 bg-gradient-to-b from-white/[0.05] to-white/[0.02] backdrop-blur-2xl p-10 md:p-16 text-center relative overflow-hidden shadow-2xl"
+            >
+              <BadgePill className="mb-6" icon={<Disc className="w-3.5 h-3.5 text-[#1DB954]" />}>
+                Top Artists & Top Tracks
               </BadgePill>
 
-              <h2 className="text-3xl md:text-5xl font-extrabold text-white tracking-tight">
-                Ready to showcase your soundtrack?
+              <h2 className="font-display text-3xl md:text-5xl font-extrabold text-white tracking-tight">
+                Ready to make your list?
               </h2>
 
               <p className="mt-4 text-white/60 text-sm md:text-base max-w-lg mx-auto">
-                Connect your Spotify account now and render your personalized playlist art in seconds.
+                Connect your Spotify account and export your first top 10 image.
               </p>
 
               <div className="mt-8 flex justify-center">
@@ -346,10 +340,10 @@ export default function Home() {
                   onClick={handleGetStarted}
                   icon={<SpotifySVG width={20} height={20} fill="#000" />}
                 >
-                  Get Started Free
+                  Get Started
                 </PillButton>
               </div>
-            </div>
+            </motion.div>
           </div>
         </section>
       </main>

@@ -18,7 +18,7 @@ export default function Footer() {
             />
           </div>
           <span className="font-bold text-white tracking-tight">Tempotify</span>
-          <span className="text-white/40">| Same most played tracks, aesthetic perfection.</span>
+          <span className="text-white/40">Same most played tracks, different aesthetics.</span>
         </div>
 
         {/* Footer Links */}
