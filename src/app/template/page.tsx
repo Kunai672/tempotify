@@ -1,25 +1,26 @@
 "use client";
 import React, { useEffect, useState } from "react";
-import getTopTracks from "../../../public/utils/spotify/api/getTopTracks";
-import SpotifyTimeRange from "../../../public/ts/enums/SpotifyTimeRange";
+import getTopTracks from "@/public/utils/spotify/api/getTopTracks";
+import SpotifyTimeRange from "@/public/ts/enums/SpotifyTimeRange";
 import Navbar from "@/components/main/Navbar";
-import getTopArtists from "../../../public/utils/spotify/api/getTopArtists";
-import getTopGenres from "../../../public/utils/spotify/api/getTopGenres";
+import getTopArtists from "@/public/utils/spotify/api/getTopArtists";
 import TopListView from "@/components/template/TopListView";
 import TemplateListView from "@/components/template/TemplateListView";
-import { useUserContext } from "../../../public/utils/context/UserContext";
+import { useUserContext } from "@/public/utils/context/UserContext";
 import * as htmlToImage from "html-to-image";
 import downloadJS from "downloadjs";
 import Footer from "@/components/main/Footer";
 import { Bounce, ToastContainer, toast } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
+import { TemplateItem } from "@/components/template/types/TemplateItem";
+import { registryToTemplateArray } from "@/components/template/TemplateRegistry";
 
 export default function TemplatePage() {
   const [accessToken, setAccessToken] = useState<string>("");
   const [topTracks, setTopTracks] = useState<any[]>([]);
   const [topArtists, setTopArtists] = useState<any[]>([]);
 
-  const [topList, setTopList] = useState<any[]>([]);
+  const [topList, setTopList] = useState<TemplateItem[]>([]);
 
   const [selectedMetric, setSelectedMetric] = useState<string>("artists");
   const [selectedTimeRange, setSelectedTimeRange] = useState<SpotifyTimeRange>(
@@ -28,58 +29,8 @@ export default function TemplatePage() {
   const [limit, setLimit] = useState(10);
   const [offset, setOffset] = useState(0);
 
-  const [templates, setTemplates] = useState<any[]>([
-    {
-      title: "Onyx Glass",
-      desc: "Futuristic dark glassmorphic receipt with electric emerald soundbars.",
-      img: {
-        src: "/images/assets/Tempotify_logo.png",
-        alt: "Onyx Glass background",
-      },
-      tags: ["Cyber", "Glass", "Flagship"],
-      id: "onyx-1",
-    },
-    {
-      title: "Newspaper",
-      desc: "Feature your top artists or tracks on a newspaper-styled template.",
-      img: {
-        src: "/images/templates/newspaper/template-image.jpg",
-        alt: "Newspaper background",
-      },
-      tags: ["News", "Aesthetic"],
-      id: "newspaper-1",
-    },
-    {
-      title: "Polaroid",
-      desc: "Polaroid wall for your top artists or tracks.",
-      img: {
-        src: "/images/templates/photography/template-image.jpg",
-        alt: "Polaroid background",
-      },
-      tags: ["Photography", "Aesthetic"],
-      id: "polaroid-1",
-    },
-    {
-      title: "Note",
-      desc: "Apple-like note app aesthetic for your top artists or tracks.",
-      img: {
-        src: "/images/templates/note/template-image.jpg",
-        alt: "Note background",
-      },
-      tags: ["Note", "Aesthetic", "Simple"],
-      id: "note-1",
-    },
-    {
-      title: "Hot Pink",
-      desc: "Hot pink list for your top artists or tracks",
-      img: {
-        src: "/images/templates/hot-pink/template-image.jpg",
-        alt: "Hot Pink background",
-      },
-      tags: ["Pink", "Aesthetic", "Bubbly"],
-      id: "pink-1",
-    },
-  ]);
+  const templates = registryToTemplateArray();
+
   const [viewIndex, setViewIndex] = useState(0);
   const [selectedTemplate, setSelectedTemplate] = useState<any | null>(null);
 
@@ -120,20 +71,21 @@ export default function TemplatePage() {
     }
   };
 
-  const simplifyTrackList = (trackList: any[]) => {
+  const simplifyTrackList = (trackList: any[]): TemplateItem[] => {
     if (trackList.length > 0) {
       return trackList.map((track) => {
         const imgUrl =
           track.album.images.length > 0 ? track.album.images[0].url : "";
 
         return {
+          id: track.id,
           name: track.name,
+          imageUrl: imgUrl,
+          type: "track" as const,
           duration: millisToMinutesAndSeconds(track.duration_ms),
           artists: Array.from(track.artists || []).map((artist: any) => {
             return artist.name;
           }),
-          imgUrl: imgUrl,
-          id: track.id,
         };
       });
     }
@@ -160,17 +112,18 @@ export default function TemplatePage() {
     }
   };
 
-  const simplifyArtists = (artists: any[]) => {
+  const simplifyArtists = (artists: any[]): TemplateItem[] => {
     if (artists.length > 0) {
       const artistSmpl = artists.map((artist) => {
         const imgUrl = artist.images.length > 0 ? artist.images[0].url : "";
         const genres = Array.from(artist.genres || []) as string[];
 
         return {
-          name: artist.name,
-          popularity: artist.popularity,
-          imgUrl: imgUrl,
           id: artist.id,
+          name: artist.name,
+          imageUrl: imgUrl,
+          type: "artist" as const,
+          popularity: artist.popularity,
           genres: genres
             .map((genre: string) => capitalizeGenre(genre))
             .slice(0, 3),
@@ -201,17 +154,6 @@ export default function TemplatePage() {
     });
 
     return splitAll.join(" ");
-  };
-
-  const getTopList = (selectedMetric: string) => {
-    switch (selectedMetric) {
-      case "tracks":
-        return topTracks;
-      case "artists":
-        return topArtists;
-      default:
-        return [];
-    }
   };
 
   const millisToMinutesAndSeconds = (millis: number) => {
@@ -310,18 +252,8 @@ export default function TemplatePage() {
               userCtx && userCtx.userProfile ? userCtx.userProfile : null
             }
             selectedTemplate={selectedTemplate}
-            topList={topList.map((data, index) => {
-              return data;
-              // return {
-              //   name: "Artist " + (index + 1),
-              //   popularity: 100,
-              //   imgUrl: "",
-              //   id: "test" + index,
-              //   genres: ["genre 1", "genre 2"],
-              // };
-            })}
+            topList={topList}
             limit={limit}
-            // handleNext={() => setViewIndex(viewIndex + 1)}
             handleBack={() => setViewIndex(viewIndex - 1)}
             onSelectMetric={(metric: string) =>
               handleTopListViewSelect(

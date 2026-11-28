@@ -1,16 +1,11 @@
 "use client";
-import { ArrowLeft, ArrowRight } from "lucide-react";
-import Template from "../../../public/ts/types/Template";
-import SpotifyTimeRange from "../../../public/ts/enums/SpotifyTimeRange";
+import { ArrowLeft } from "lucide-react";
+import Template from "@/public/ts/types/Template";
+import SpotifyTimeRange from "@/public/ts/enums/SpotifyTimeRange";
 import dateFormat from "dateformat";
-import SpotifySVG from "../svg/SpotifySVG";
-import NewspaperCard from "./cards/newspaper/NewspaperCard";
-import PhotographyCard from "./cards/photography/PhotographyCard";
+import { getTemplateComponent } from "./TemplateRegistry";
 import * as htmlToImage from "html-to-image";
-import { useEffect, useState } from "react";
-import NoteCard from "./cards/note/NoteCard";
-import PastelPinkCard from "./cards/pastel-pink/PastelPinkCard";
-import OnyxCard from "./cards/onyx/OnyxCard";
+import { useEffect, useState, useRef } from "react";
 
 interface TopListViewProps {
   userData: any | null;
@@ -18,7 +13,6 @@ interface TopListViewProps {
   selectedTemplate: Template;
   limit: number;
 
-  handleNext?: () => void;
   handleBack: () => void;
 
   onSelectMetric: (metric: string) => void;
@@ -35,7 +29,6 @@ export default function TopListView(props: TopListViewProps) {
     selectedTemplate,
     limit,
 
-    handleNext,
     handleBack,
 
     onSelectMetric,
@@ -46,16 +39,14 @@ export default function TopListView(props: TopListViewProps) {
   } = props;
 
   const [loading, setLoading] = useState(true);
+  const renderRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (selectedTemplate.id) {
       setLoading(true);
-
-      setTimeout(() => {
-        generatePreview(selectedTemplate.id, "preview-display");
-      }, 250);
+      generatePreview();
     }
-  }, [selectedTemplate, selectedMetric, selectedTimeRange]);
+  }, [selectedTemplate, selectedMetric, selectedTimeRange, topList]);
 
   const renderTimeRange = (selectedTimeRange: string) => {
     switch (selectedTimeRange) {
@@ -70,30 +61,6 @@ export default function TopListView(props: TopListViewProps) {
     }
   };
 
-  const renderUserName = (userData: any) => {
-    if (userData && userData.display_name) {
-      const nameLen = userData.display_name.length;
-
-      if (String(userData.display_name[nameLen - 1]).toLowerCase() === "s") {
-        return `${userData.display_name}' `;
-      } else {
-        return `${userData.display_name}'s `;
-      }
-    }
-
-    return "User's ";
-  };
-
-  const renderMetric = (metric: string) => {
-    if (metric === "artists") {
-      return "Artists ";
-    } else if (metric === "tracks") {
-      return "Tracks ";
-    } else {
-      return "";
-    }
-  };
-
   const renderListTitle = (metric: string, limit: number) => {
     if (metric === "artists") {
       return `My Top ${limit} Artists`;
@@ -104,86 +71,30 @@ export default function TopListView(props: TopListViewProps) {
     }
   };
 
-  const renderTemplateComponent = (
-    selectedTemplate: Template,
-    selectedMetric: string,
-    titleStr: string,
-    volNo: number,
-    timeRangeStr: string,
-    topList: any[]
-  ) => {
-    if (selectedTemplate.id === "newspaper-1") {
-      return (
-        <NewspaperCard
-          titleStr={titleStr}
-          volNo={volNo}
-          timeRangeStr={timeRangeStr}
-          topList={topList}
-          templateId={selectedTemplate.id}
-          selectedMetric={selectedMetric}
-        />
-      );
-    } else if (selectedTemplate.id === "polaroid-1") {
-      return (
-        <PhotographyCard
-          titleStr={titleStr}
-          volNo={volNo}
-          timeRangeStr={timeRangeStr}
-          topList={topList}
-          templateId={selectedTemplate.id}
-          selectedMetric={selectedMetric}
-        />
-      );
-    } else if (selectedTemplate.id === "note-1") {
-      return (
-        <NoteCard
-          titleStr={titleStr}
-          volNo={volNo}
-          timeRangeStr={timeRangeStr}
-          topList={topList}
-          templateId={selectedTemplate.id}
-          selectedMetric={selectedMetric}
-        />
-      );
-    } else if (selectedTemplate.id === "pink-1") {
-      return (
-        <PastelPinkCard
-          titleStr={titleStr}
-          volNo={volNo}
-          timeRangeStr={timeRangeStr}
-          topList={topList}
-          templateId={selectedTemplate.id}
-          selectedMetric={selectedMetric}
-        />
-      );
-    } else if (selectedTemplate.id === "onyx-1") {
-      return (
-        <OnyxCard
-          titleStr={titleStr}
-          volNo={volNo}
-          timeRangeStr={timeRangeStr}
-          topList={topList}
-          templateId={selectedTemplate.id}
-          selectedMetric={selectedMetric}
-        />
-      );
-    }
-  };
+  const generatePreview = async () => {
+    if (!renderRef.current) return;
 
-  const generatePreview = (id: string, imgNodeId: string) => {
-    const node = document.getElementById(id);
-    const imgNode = document.getElementById(imgNodeId);
-
-    if (node) {
-      htmlToImage.toJpeg(node).then((dataUrl: string) => {
-        if (imgNode && imgNode.tagName === "IMG") {
-          const imageElem = imgNode as HTMLImageElement;
-
-          imageElem.src = dataUrl;
-        }
+    try {
+      const dataUrl = await htmlToImage.toJpeg(renderRef.current, {
+        quality: 0.95,
+        pixelRatio: 2,
       });
+
+      const imgNode = document.getElementById("preview-display");
+      if (imgNode && imgNode.tagName === "IMG") {
+        const imageElem = imgNode as HTMLImageElement;
+        imageElem.src = dataUrl;
+      }
+    } catch (err) {
+      console.error("Error generating preview:", err);
+    } finally {
+      setLoading(false);
     }
   };
+
+  const TemplateComponent = getTemplateComponent(selectedTemplate.id);
+  const titleStr = renderListTitle(selectedMetric, limit);
+  const timeRangeStr = renderTimeRange(selectedTimeRange);
 
   return (
     <div className="mt-8 mb-20 max-w-6xl mx-auto px-4">
@@ -209,13 +120,15 @@ export default function TopListView(props: TopListViewProps) {
 
       <div className="flex justify-center items-center flex-col-reverse lg:flex-row gap-10">
         <div className="w-0 h-0 overflow-hidden">
-          {renderTemplateComponent(
-            selectedTemplate,
-            selectedMetric,
-            renderListTitle(selectedMetric, limit),
-            1,
-            renderTimeRange(selectedTimeRange),
-            topList
+          {TemplateComponent && (
+            <TemplateComponent
+              ref={renderRef}
+              title={titleStr}
+              timeRange={timeRangeStr}
+              items={topList}
+              templateId={selectedTemplate.id}
+              volNo={1}
+            />
           )}
         </div>
 
@@ -280,7 +193,7 @@ export default function TopListView(props: TopListViewProps) {
                 onClick={() =>
                   handleExportImg(
                     selectedTemplate.id,
-                    renderListTitle(selectedMetric, limit)
+                    titleStr
                   )
                 }
               >
@@ -289,14 +202,7 @@ export default function TopListView(props: TopListViewProps) {
 
               <button
                 className="w-full inline-flex items-center justify-center gap-2 px-6 py-2.5 rounded-full bg-white/[0.04] border border-white/10 text-white/70 hover:text-white hover:bg-white/[0.08] text-xs font-medium transition-all"
-                onClick={() => {
-                  if (selectedTemplate.id) {
-                    setLoading(true);
-                    setTimeout(() => {
-                      generatePreview(selectedTemplate.id, "preview-display");
-                    }, 250);
-                  }
-                }}
+                onClick={generatePreview}
               >
                 Refresh Preview
               </button>
