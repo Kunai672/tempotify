@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960">
+  <rect width="540" height="960" fill="#0E0A12"/>
+  <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+    <path d="M40 0 L0 0 0 40" stroke="#9B59B6" stroke-opacity="0.08" stroke-width="1"/>
+  </pattern>
+  <rect width="540" height="960" fill="url(#grid)"/>
+  <circle cx="580" cy="-80" r="200" fill="#9B59B6" fill-opacity="0.25"/>
+  <circle cx="-80" cy="1000" r="200" fill="#FF2E88" fill-opacity="0.15"/>
+  <text x="270" y="320" font-family="system-ui, sans-serif" font-size="24" fill="#8B7A8B" text-anchor="middle">🖤</text>
+  <text x="270" y="360" font-family="system-ui, sans-serif" font-size="10" fill="#9B59B6" text-anchor="middle" letter-spacing="0.35em">MIDNIGHT MISCHIEF</text>
+  <text x="270" y="440" font-family="system-ui, sans-serif" font-size="64" fill="#E0D0E0" text-anchor="middle" font-weight="900" style="paint-order: stroke fill; stroke: #9B59B6; stroke-width: 2px;">KUROMI</text>
+  <text x="270" y="520" font-family="system-ui, sans-serif" font-size="12" fill="#8B7A8B" text-anchor="middle" letter-spacing="0.2em">Last Year (All Time)</text>
+  <rect x="60" y="580" width="420" height="100" fill="#1A1A1A" fill-opacity="0.9" stroke="#9B59B6" stroke-opacity="0.4" stroke-width="1" rx="12"/>
+  <text x="270" y="620" font-family="system-ui, sans-serif" font-size="14" fill="#E0D0E0" text-anchor="middle" font-weight="bold">Track 1</text>
+  <text x="270" y="650" font-family="system-ui, sans-serif" font-size="12" fill="#8B7A8B" text-anchor="middle">Artist Name</text>
+  <rect x="60" y="700" width="420" height="100" fill="#1A1A1A" fill-opacity="0.9" stroke="#9B59B6" stroke-opacity="0.4" stroke-width="1" rx="12"/>
+  <text x="270" y="740" font-family="system-ui, sans-serif" font-size="14" fill="#E0D0E0" text-anchor="middle" font-weight="bold">Track 2</text>
+  <text x="270" y="770" font-family="system-ui, sans-serif" font-size="12" fill="#8B7A8B" text-anchor="middle">Artist Name</text>
+  <text x="270" y="920" font-family="system-ui, sans-serif" font-size="10" fill="#8B7A8B" text-anchor="middle" letter-spacing="0.25em">Tempotify</text>
+</svg>

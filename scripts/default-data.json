@@ -1,0 +1,26 @@
+{
+  "tracks": [
+    { "id": "1", "name": "Blinding Lights", "imageUrl": "https://i.scdn.co/image/ab67616d0000b2738863bc11d2aa12b54f5aeb36", "type": "track", "artists": ["The Weeknd"], "duration": "3:20" },
+    { "id": "2", "name": "Shape of You", "imageUrl": "https://i.scdn.co/image/ab67616d0000b273ba5db46f4b838ef6027e6f96", "type": "track", "artists": ["Ed Sheeran"], "duration": "3:53" },
+    { "id": "3", "name": "Someone Like You", "imageUrl": "https://i.scdn.co/image/ab67616d0000b2737e7e5dd9d1ab19fcded8a17f", "type": "track", "artists": ["Adele"], "duration": "4:45" },
+    { "id": "4", "name": "Bad Guy", "imageUrl": "https://i.scdn.co/image/ab67616d0000b27350a3147b4edd7701a876c6ce", "type": "track", "artists": ["Billie Eilish"], "duration": "3:14" },
+    { "id": "5", "name": "As It Was", "imageUrl": "https://i.scdn.co/image/ab67616d0000b27382ce362511fb3d9dda6578ee", "type": "track", "artists": ["Harry Styles"], "duration": "2:47" },
+    { "id": "6", "name": "Levitating", "imageUrl": "https://i.scdn.co/image/ab67616d0000b2734aa538a481e67131c214135a", "type": "track", "artists": ["Dua Lipa"], "duration": "3:23" },
+    { "id": "7", "name": "Stay", "imageUrl": "https://i.scdn.co/image/ab67616d0000b273aed1660585c1e3c9ffb50b6a", "type": "track", "artists": ["The Kid LAROI", "Justin Bieber"], "duration": "2:21" },
+    { "id": "8", "name": "Heat Waves", "imageUrl": "https://i.scdn.co/image/ab67616d0000b273ab9d1ae18b640b7b0ce390d4", "type": "track", "artists": ["Glass Animals"], "duration": "3:58" },
+    { "id": "9", "name": "Industry Baby", "imageUrl": "https://i.scdn.co/image/ab67616d0000b273eab40fc794b88b9d1e012578", "type": "track", "artists": ["Lil Nas X", "Jack Harlow"], "duration": "3:32" },
+    { "id": "10", "name": "Anti-Hero", "imageUrl": "https://i.scdn.co/image/ab67616d0000b273bb54dde68cd23e2a268ae0f5", "type": "track", "artists": ["Taylor Swift"], "duration": "3:20" }
+  ],
+  "artists": [
+    { "id": "1", "name": "The Weeknd", "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebc1719ac9e6a75c1c25835018", "type": "artist", "popularity": 98, "genres": ["pop", "r&b"] },
+    { "id": "2", "name": "Taylor Swift", "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb12184bdd29403de54cb9d9c7", "type": "artist", "popularity": 97, "genres": ["pop", "country"] },
+    { "id": "3", "name": "Drake", "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb4293385d324db8558179afd9", "type": "artist", "popularity": 96, "genres": ["hip hop", "rap"] },
+    { "id": "4", "name": "Bad Bunny", "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb81f47f44084e0a09b5f0fa13", "type": "artist", "popularity": 95, "genres": ["latin", "reggaeton"] },
+    { "id": "5", "name": "Ed Sheeran", "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebd55c95ad400aed87da52daec", "type": "artist", "popularity": 94, "genres": ["pop", "folk"] },
+    { "id": "6", "name": "Billie Eilish", "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb7eaa373538359164b843f7c0", "type": "artist", "popularity": 93, "genres": ["pop", "alternative"] },
+    { "id": "7", "name": "Adele", "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb68f6e5892075d7f22615bd17", "type": "artist", "popularity": 92, "genres": ["pop", "soul"] },
+    { "id": "8", "name": "Harry Styles", "imageUrl": "https://i.scdn.co/image/ab6761610000e5ebe309f8c3056a59f20d0968ca", "type": "artist", "popularity": 91, "genres": ["pop", "rock"] },
+    { "id": "9", "name": "Dua Lipa", "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb0c68f6c95232e716f0abee8d", "type": "artist", "popularity": 90, "genres": ["pop", "dance"] },
+    { "id": "10", "name": "Coldplay", "imageUrl": "https://i.scdn.co/image/ab6761610000e5eb1ba8fc5f5c73e7e9313cc6eb", "type": "artist", "popularity": 89, "genres": ["rock", "alternative"] }
+  ]
+}

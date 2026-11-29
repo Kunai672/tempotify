@@ -10,12 +10,15 @@ interface NewspaperCardProps extends Omit<BaseTemplateProps, "children"> {}
 const NewspaperCard = forwardRef<HTMLDivElement, NewspaperCardProps>((props, ref) => {
   const { title, timeRange, items, templateId, volNo = 1 } = props;
 
+  // Limit to 9 items to prevent overflow
+  const displayItems = items.slice(0, 9);
+
   return (
     <BaseTemplate
       ref={ref}
       title={title}
       timeRange={timeRange}
-      items={items}
+      items={displayItems}
       templateId={templateId}
       volNo={volNo}
       className="text-black bg-white"
@@ -45,10 +48,10 @@ const NewspaperCard = forwardRef<HTMLDivElement, NewspaperCardProps>((props, ref
 
           <div className="my-2">
             <div className="h-max grid grid-cols-2 gap-4">
-              <div className="grow overflow-hidden relative">
+              <div className="grow overflow-hidden relative h-[300px]">
                 <img
-                  className="absolute top-0 left-0 object-cover"
-                  src="/images/templates/newspaper/music_square.jpg"
+                  className="absolute top-0 left-0 w-full h-full object-cover"
+                  src="/images/templates/newspaper/music_square_thumb.jpg"
                   alt="Unrecognized Woman Covering Her Face behind Black Vinyl Record"
                 />
               </div>
@@ -69,11 +72,11 @@ const NewspaperCard = forwardRef<HTMLDivElement, NewspaperCardProps>((props, ref
           </div>
 
           <div className="my-2">
-            <div className="grow overflow-hidden w-full h-[6rem] relative">
+            <div className="grow overflow-hidden w-full h-[6rem] relative h-[150px]">
               <img
-                src="/images/templates/newspaper/music_rect.jpg"
+                src="/images/templates/newspaper/music_rect_thumb.jpg"
                 alt="Strings in piano in light room"
-                className="absolute bottom-[-11rem] left-0 object-cover"
+                className="absolute bottom-0 left-0 w-full h-full object-cover"
               />
             </div>
           </div>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960">
+  <defs>
+    <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000"/>
+      <stop offset="50%" stop-color="#1a0f33"/>
+      <stop offset="100%" stop-color="#800020"/>
+    </linearGradient>
+  </defs>
+  <rect width="540" height="960" fill="url(#grad)"/>
+  <circle cx="580" cy="-120" r="200" fill="#ff14e1" fill-opacity="0.15"/>
+  <text x="270" y="350" font-family="system-ui, sans-serif" font-size="20" fill="#ff6b9d" text-anchor="middle" letter-spacing="0.3em" font-weight="bold">GTA VI</text>
+  <text x="270" y="420" font-family="system-ui, sans-serif" font-size="60" fill="#ff6b9d" text-anchor="middle" font-weight="900" letter-spacing="0.15em">Grand Theft Auto VI</text>
+  <text x="270" y="480" font-family="system-ui, sans-serif" font-size="12" fill="#ffa3e0" text-anchor="middle" letter-spacing="0.3em">Last Year (All Time)</text>
+  <rect x="60" y="530" width="420" height="100" fill="#ff6b9d" fill-opacity="0.1" stroke="#ff6b9d" stroke-opacity="0.2" stroke-width="1" rx="12"/>
+  <text x="270" y="570" font-family="system-ui, sans-serif" font-size="14" fill="#6B8F71" text-anchor="middle" font-weight="bold">Track 1</text>
+  <text x="270" y="600" font-family="system-ui, sans-serif" font-size="12" fill="#ff6b9d" text-anchor="middle">Artist Name</text>
+  <rect x="60" y="630" width="420" height="100" fill="#ff6b9d" fill-opacity="0.1" stroke="#ff6b9d" stroke-opacity="0.2" stroke-width="1" rx="12"/>
+  <text x="270" y="670" font-family="system-ui, sans-serif" font-size="14" fill="#6B8F71" text-anchor="middle" font-weight="bold">Track 2</text>
+  <text x="270" y="700" font-family="system-ui, sans-serif" font-size="12" fill="#ff6b9d" text-anchor="middle">Artist Name</text>
+  <text x="270" y="920" font-family="system-ui, sans-serif" font-size="10" fill="#ffa3e0" text-anchor="middle" letter-spacing="0.3em">Tempotify</text>
+</svg>

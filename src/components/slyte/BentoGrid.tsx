@@ -40,6 +40,13 @@ export default function BentoGrid() {
               { name: "Polaroid", tag: "Photo Grid", color: "border-zinc-500/30 text-zinc-200" },
               { name: "Note", tag: "Memo", color: "border-amber-400/30 text-amber-200" },
               { name: "Hot Pink", tag: "Bubbly", color: "border-pink-500/40 text-pink-300" },
+              { name: "Matcha", tag: "Zen", color: "border-[#6B8F71]/40 text-[#A8C69F]" },
+              { name: "Hello Kitty", tag: "Sanrio", color: "border-[#FF2E88]/40 text-[#FFB3C6]" },
+              { name: "Kuromi", tag: "Gothic", color: "border-[#9B59B6]/40 text-[#BFA8CD]" },
+              { name: "Cinnamoroll", tag: "Fluffy", color: "border-[#87CEEB]/40 text-[#B6DEE6]" },
+              { name: "GTA 6", tag: "Vice City", color: "border-[#FF2E97]/40 text-[#FF6BB5]" },
+              { name: "GTA 5", tag: "Los Santos", color: "border-[#8CC63F]/40 text-[#A8C65F]" },
+              { name: "Street", tag: "Urban", color: "border-[#8CC63F]/40 text-[#A8C65F]" },
             ].map((t) => (
               <div
                 key={t.name}
