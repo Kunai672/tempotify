@@ -100,9 +100,9 @@ const KuromiCard = forwardRef<HTMLDivElement, KuromiCardProps>((props, ref) => {
 
             {/* Title Banner */}
             <div className="mb-4 relative">
-              <div className="inline-block bg-[#F5EFFA] text-[#0C0910] px-3 py-1 -rotate-1 border-2 border-[#FF2E93] shadow-[4px_4px_0_#C084FC]">
+              <div className="inline-block max-w-full bg-[#F5EFFA] text-[#0C0910] px-3 py-1 -rotate-1 border-2 border-[#FF2E93] shadow-[4px_4px_0_#C084FC]">
                 <h2
-                  className={`${league_spartan.className} text-3xl uppercase leading-none tracking-tight`}
+                  className={`${league_spartan.className} text-[28px] uppercase leading-none tracking-tight truncate`}
                 >
                   {title}
                 </h2>

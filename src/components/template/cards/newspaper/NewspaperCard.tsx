@@ -37,7 +37,7 @@ const NewspaperCard = forwardRef<HTMLDivElement, NewspaperCardProps>((props, ref
             </p>
           </div>
           <div className="my-2">
-            <h3 className="w-full text-center text-7xl font-bold">
+            <h3 className="w-full text-center text-6xl font-bold leading-none">
               <span className={league_spartan.className}>Tempotify News</span>
             </h3>
           </div>

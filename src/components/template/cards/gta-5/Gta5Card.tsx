@@ -73,12 +73,12 @@ const Gta5Card = forwardRef<HTMLDivElement, Gta5CardProps>((props, ref) => {
 
           {/* Title Dossier Header */}
           <div className="relative z-10 mt-3.5 mb-3.5 flex items-end justify-between gap-3">
-            <div className="min-w-0">
+            <div className="min-w-0 flex-1">
               <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-[#7ED957] mb-1">
                 LOS SANTOS • {dateFormat(new Date(), "mmm d, yyyy")}
               </p>
               <h2
-                className={`${league_spartan.className} text-4xl uppercase leading-none tracking-tight text-[#F4F4F0]`}
+                className={`${league_spartan.className} text-[34px] uppercase leading-tight tracking-tight text-[#F4F4F0] truncate`}
                 style={{ textShadow: "2px 2px 0 #56A832" }}
               >
                 {title}

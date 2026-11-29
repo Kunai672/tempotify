@@ -27,22 +27,22 @@ const PastelPinkCard = forwardRef<HTMLDivElement, PastelPinkCardProps>((props, r
                 className="flex flex-col items-center justify-center text-center absolute h-full left-1/2 -translate-x-1/2 z-10 py-8 px-4 w-full"
                 style={{ background: "rgba(0, 0, 0, 0.45)" }}
               >
-                <div className="relative mb-4">
+                <div className="relative mb-4 w-full max-w-[490px] px-2">
                   <h3
-                    className="w-[30rem] text-[5rem] text-[#FE2A92]"
-                    style={{ lineHeight: "1" }}
+                    className="w-full text-[3.5rem] text-[#FE2A92] break-words"
+                    style={{ lineHeight: "1.05" }}
                   >
                     <span>{title}</span>
                   </h3>
                   <h3
-                    className="w-[30rem] text-[5rem] text-transparent"
+                    className="w-full text-[3.5rem] text-transparent break-words px-2"
                     style={{
                       WebkitTextStroke: "white",
                       WebkitTextStrokeWidth: "2px",
                       position: "absolute",
                       top: "-3px",
-                      left: "-5px",
-                      lineHeight: "1",
+                      left: "-4px",
+                      lineHeight: "1.05",
                     }}
                   >
                     <span>{title}</span>

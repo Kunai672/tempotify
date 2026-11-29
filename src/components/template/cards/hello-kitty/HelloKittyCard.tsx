@@ -107,10 +107,10 @@ const HelloKittyCard = forwardRef<HTMLDivElement, HelloKittyCardProps>((props, r
 
             {/* Title Banner */}
             <div className="my-2.5 text-center relative">
-              <div className="flex items-center justify-center gap-3">
-                <span className="text-[#FFD400] text-lg leading-none">★</span>
+              <div className="flex items-center justify-center gap-2.5 px-2">
+                <span className="text-[#FFD400] text-lg leading-none shrink-0">★</span>
                 <h2
-                  className={`${modak.className} text-4xl text-[#E6002D] leading-none tracking-wide`}
+                  className={`${modak.className} text-[32px] text-[#E6002D] leading-tight tracking-wide truncate max-w-[360px]`}
                   style={{
                     WebkitTextStroke: "1.5px #2B1B1E",
                     textShadow: "3px 3px 0 #FFD400",
@@ -118,7 +118,7 @@ const HelloKittyCard = forwardRef<HTMLDivElement, HelloKittyCardProps>((props, r
                 >
                   {title}
                 </h2>
-                <span className="text-[#0057B8] text-lg leading-none">♥</span>
+                <span className="text-[#0057B8] text-lg leading-none shrink-0">♥</span>
               </div>
               <p className="text-[10px] uppercase tracking-[0.22em] text-[#7A545E] mt-1">
                 {dateFormat(new Date(), "mmmm d, yyyy")}
