@@ -58,15 +58,21 @@ export default function TemplatePage() {
     limit: number,
     offset: number
   ) => {
-    const data = await getTopTracks(accessToken, timeRange, limit, offset);
+    try {
+      const data = await getTopTracks(accessToken, timeRange, limit, offset);
 
-    if (data) {
-      const tracks = data.items;
-
-      const trackSmpl = simplifyTrackList(tracks);
-
-      return trackSmpl;
-    } else {
+      if (data && data.items) {
+        const tracks = data.items;
+        const trackSmpl = simplifyTrackList(tracks);
+        return trackSmpl;
+      }
+      return [];
+    } catch (error) {
+      if (error instanceof Error && (error.message.includes("expired") || error.message.includes("401"))) {
+        localStorage.removeItem("access_token");
+        window.location.href = "/auth";
+      }
+      console.error("Error fetching top tracks:", error);
       return [];
     }
   };
@@ -99,41 +105,47 @@ export default function TemplatePage() {
     limit: number,
     offset: number
   ) => {
-    const data = await getTopArtists(accessToken, timeRange, limit, offset);
+    try {
+      const data = await getTopArtists(accessToken, timeRange, limit, offset);
 
-    if (data) {
-      const artists = data.items;
-
-      const artistSmpl = simplifyArtists(artists);
-
-      return artistSmpl;
-    } else {
+      if (data && data.items) {
+        const artists = data.items;
+        const artistSmpl = simplifyArtists(artists);
+        return artistSmpl;
+      }
+      return [];
+    } catch (error) {
+      if (error instanceof Error && (error.message.includes("expired") || error.message.includes("401"))) {
+        localStorage.removeItem("access_token");
+        window.location.href = "/auth";
+      }
+      console.error("Error fetching top artists:", error);
       return [];
     }
   };
 
   const simplifyArtists = (artists: any[]): TemplateItem[] => {
-    if (artists.length > 0) {
-      const artistSmpl = artists.map((artist) => {
-        const imgUrl = artist.images.length > 0 ? artist.images[0].url : "";
-        const genres = Array.from(artist.genres || []) as string[];
-
-        return {
-          id: artist.id,
-          name: artist.name,
-          imageUrl: imgUrl,
-          type: "artist" as const,
-          popularity: artist.popularity,
-          genres: genres
-            .map((genre: string) => capitalizeGenre(genre))
-            .slice(0, 3),
-        };
-      });
-
-      return artistSmpl;
+    if (!artists || artists.length === 0) {
+      return [];
     }
 
-    return [];
+    const artistSmpl = artists.map((artist) => {
+      const imgUrl = artist.images.length > 0 ? artist.images[0].url : "";
+      const genres = Array.from(artist.genres || []) as string[];
+
+      return {
+        id: artist.id,
+        name: artist.name,
+        imageUrl: imgUrl,
+        type: "artist" as const,
+        popularity: artist.popularity,
+        genres: genres
+          .map((genre: string) => capitalizeGenre(genre))
+          .slice(0, 3),
+      };
+    });
+
+    return artistSmpl;
   };
 
   const capitalizeGenre = (genre: string) => {

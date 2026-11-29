@@ -21,6 +21,11 @@ const getTopTracks = async (
 
   const data = await response.json();
 
+  if (!response.ok) {
+    console.error("Spotify API error:", data);
+    throw new Error(data.error?.message || `HTTP ${response.status}`);
+  }
+
   if (data && data.items) {
     setCache(cacheKey, data);
   }
