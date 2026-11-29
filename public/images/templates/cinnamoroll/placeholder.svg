@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960">
+  <rect width="540" height="960" fill="#E8F4FA"/>
+  <rect width="540" height="960" fill="url(#grad)"/>
+  <defs>
+    <linearGradient id="grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D6ECF7"/>
+      <stop offset="50%" stop-color="#EAF6FC"/>
+      <stop offset="100%" stop-color="#FFFFFF"/>
+    </linearGradient>
+  </defs>
+  <circle cx="580" cy="-80" r="180" fill="white" fill-opacity="0.7"/>
+  <circle cx="-80" cy="200" r="140" fill="white" fill-opacity="0.5"/>
+  <text x="270" y="320" font-family="system-ui, sans-serif" font-size="48" fill="#5BA3C7" text-anchor="middle" font-weight="900" style="paint-order: stroke fill; stroke: white; stroke-width: 2px;">Cinnamoroll</text>
+  <text x="270" y="380" font-family="system-ui, sans-serif" font-size="32" fill="#5BA3C7" text-anchor="middle">☁️</text>
+  <text x="270" y="440" font-family="system-ui, sans-serif" font-size="12" fill="#7AAFC4" text-anchor="middle" letter-spacing="0.3em">Tempotify</text>
+  <text x="270" y="480" font-family="system-ui, sans-serif" font-size="10" fill="#7AAFC4" text-anchor="middle" letter-spacing="0.2em">Last Year (All Time)</text>
+  <rect x="60" y="530" width="420" height="110" fill="white" fill-opacity="0.7" stroke="#87CEEB" stroke-opacity="0.4" stroke-width="1" rx="12"/>
+  <text x="270" y="570" font-family="system-ui, sans-serif" font-size="14" fill="#5BA3C7" text-anchor="middle" font-weight="bold">Track 1</text>
+  <text x="270" y="600" font-family="system-ui, sans-serif" font-size="12" fill="#6B8A9E" text-anchor="middle">Artist Name</text>
+  <rect x="60" y="660" width="420" height="110" fill="white" fill-opacity="0.7" stroke="#87CEEB" stroke-opacity="0.4" stroke-width="1" rx="12"/>
+  <text x="270" y="700" font-family="system-ui, sans-serif" font-size="14" fill="#5BA3C7" text-anchor="middle" font-weight="bold">Track 2</text>
+  <text x="270" y="730" font-family="system-ui, sans-serif" font-size="12" fill="#6B8A9E" text-anchor="middle">Artist Name</text>
+  <text x="270" y="920" font-family="system-ui, sans-serif" font-size="32" fill="#5BA3C7" text-anchor="middle">☁️</text>
+</svg>

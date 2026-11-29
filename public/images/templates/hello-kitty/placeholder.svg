@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="540" height="960" viewBox="0 0 540 960">
+  <rect width="540" height="960" fill="#FFE5EF"/>
+  <pattern id="dots" width="26" height="26" patternUnits="userSpaceOnUse">
+    <circle cx="13" cy="13" r="1.5" fill="#FF2E88"/>
+  </pattern>
+  <rect width="540" height="960" fill="url(#dots)" fill-opacity="0.18"/>
+  <circle cx="580" cy="-80" r="160" fill="white" fill-opacity="0.6"/>
+  <text x="270" y="350" font-family="system-ui, sans-serif" font-size="64" fill="#FF2E88" text-anchor="middle" font-weight="900" style="paint-order: stroke fill; stroke: white; stroke-width: 3px;">Hello Kitty</text>
+  <text x="270" y="430" font-family="system-ui, sans-serif" font-size="12" fill="#C46A88" text-anchor="middle" letter-spacing="0.3em">Tempotify News</text>
+  <text x="270" y="480" font-family="system-ui, sans-serif" font-size="11" fill="#C46A88" text-anchor="middle" letter-spacing="0.15em">Last Year (All Time)</text>
+  <rect x="60" y="540" width="420" height="120" fill="white" fill-opacity="0.8" stroke="#FFB3C6" stroke-opacity="0.6" stroke-width="1" rx="24"/>
+  <text x="270" y="580" font-family="system-ui, sans-serif" font-size="14" fill="#FF2E88" text-anchor="middle" font-weight="bold">Track 1</text>
+  <text x="270" y="610" font-family="system-ui, sans-serif" font-size="12" fill="#9E5B72" text-anchor="middle">Artist Name</text>
+  <rect x="60" y="680" width="420" height="120" fill="white" fill-opacity="0.8" stroke="#FFB3C6" stroke-opacity="0.6" stroke-width="1" rx="24"/>
+  <text x="270" y="720" font-family="system-ui, sans-serif" font-size="14" fill="#FF2E88" text-anchor="middle" font-weight="bold">Track 2</text>
+  <text x="270" y="750" font-family="system-ui, sans-serif" font-size="12" fill="#9E5B72" text-anchor="middle">Artist Name</text>
+  <text x="270" y="920" font-family="system-ui, sans-serif" font-size="14" fill="#FF2E88" text-anchor="middle">🎀</text>
+</svg>
