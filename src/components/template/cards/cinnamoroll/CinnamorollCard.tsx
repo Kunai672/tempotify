@@ -95,7 +95,7 @@ const CinnamorollCard = forwardRef<HTMLDivElement, CinnamorollCardProps>((props,
             {/* Title */}
             <div className="text-center mb-5">
               <h2
-                className={`${poppins600.className} text-4xl text-[#4A90C2] leading-tight tracking-tight`}
+                className={`${poppins600.className} text-[34px] text-[#4A90C2] leading-tight tracking-tight truncate px-2`}
                 style={{ textShadow: "2px 2px 0 #FFFFFF" }}
               >
                 {title}

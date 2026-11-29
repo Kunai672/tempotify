@@ -100,7 +100,7 @@ const Gta6Card = forwardRef<HTMLDivElement, Gta6CardProps>((props, ref) => {
               {timeRange}
             </p>
             <h2
-              className={`${league_spartan.className} text-4xl uppercase leading-none tracking-tight text-white italic`}
+              className={`${league_spartan.className} text-[34px] uppercase leading-tight tracking-tight text-white italic truncate`}
               style={{
                 textShadow: "3px 3px 0 #FF2E97, -1px -1px 0 #00F0FF",
               }}

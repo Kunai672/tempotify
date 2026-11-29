@@ -19,17 +19,17 @@ export default function BentoGrid() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {/* Bento 1: 5 Templates */}
+        {/* Bento 1: 12 Templates */}
         <GlassCard className="md:col-span-2 overflow-hidden relative" delay={0.05}>
           <div>
             <div className="h-10 w-10 rounded-xl bg-white/[0.05] border border-white/10 flex items-center justify-center text-[#1DB954] mb-4">
               <Layers className="w-5 h-5" />
             </div>
             <h3 className="text-2xl font-bold text-white">
-              Five templates to choose from
+              12 templates to choose from
             </h3>
             <p className="text-white/60 text-sm mt-2 max-w-lg">
-              Switch between Onyx Glass, Newspaper, Polaroid, Note, and Hot Pink depending on the look you want to post.
+              Switch between Onyx Glass, Newspaper, Polaroid, Note, Hot Pink, Matcha, Hello Kitty, Kuromi, Cinnamoroll, GTA 6, GTA 5, and Street depending on the look you want to post.
             </p>
           </div>
 
@@ -40,13 +40,13 @@ export default function BentoGrid() {
               { name: "Polaroid", tag: "Photo Grid", color: "border-zinc-500/30 text-zinc-200" },
               { name: "Note", tag: "Memo", color: "border-amber-400/30 text-amber-200" },
               { name: "Hot Pink", tag: "Bubbly", color: "border-pink-500/40 text-pink-300" },
-              { name: "Matcha", tag: "Zen", color: "border-[#6B8F71]/40 text-[#A8C69F]" },
-              { name: "Hello Kitty", tag: "Sanrio", color: "border-[#FF2E88]/40 text-[#FFB3C6]" },
-              { name: "Kuromi", tag: "Gothic", color: "border-[#9B59B6]/40 text-[#BFA8CD]" },
-              { name: "Cinnamoroll", tag: "Fluffy", color: "border-[#87CEEB]/40 text-[#B6DEE6]" },
-              { name: "GTA 6", tag: "Vice City", color: "border-[#FF2E97]/40 text-[#FF6BB5]" },
-              { name: "GTA 5", tag: "Los Santos", color: "border-[#8CC63F]/40 text-[#A8C65F]" },
-              { name: "Street", tag: "Urban", color: "border-[#8CC63F]/40 text-[#A8C65F]" },
+              { name: "Matcha", tag: "Tea Room", color: "border-[#4A6B41]/50 text-[#A8C69F]" },
+              { name: "Hello Kitty", tag: "Gingham", color: "border-[#E6002D]/50 text-[#FF859D]" },
+              { name: "Kuromi", tag: "Punk Zine", color: "border-[#FF2E93]/50 text-[#C084FC]" },
+              { name: "Cinnamoroll", tag: "Sky Café", color: "border-[#5BA3C7]/50 text-[#BAE2F8]" },
+              { name: "GTA 6", tag: "Vice FM", color: "border-[#00F0FF]/50 text-[#FF85C0]" },
+              { name: "GTA 5", tag: "Heist HUD", color: "border-[#56A832]/50 text-[#F2B705]" },
+              { name: "Street", tag: "Lookbook", color: "border-[#FF4D00]/50 text-[#E8FF00]" },
             ].map((t) => (
               <div
                 key={t.name}

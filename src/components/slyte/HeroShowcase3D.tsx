@@ -1,188 +1,19 @@
 "use client";
-import React, { useRef, useState } from "react";
+import React, { useState, useRef } from "react";
 import {
-  AnimatePresence,
   motion,
-  useMotionValue,
+  AnimatePresence,
   useScroll,
-  useSpring,
   useTransform,
+  useMotionValue,
+  useSpring,
 } from "framer-motion";
-import { Disc3 } from "lucide-react";
-import SpotifySVG from "../svg/SpotifySVG";
+import { templateRegistry } from "@/components/template/TemplateRegistry";
+import ScaledTemplatePreview from "@/components/template/ScaledTemplatePreview";
 
 interface HeroShowcase3DProps {
   onSelectTemplate?: (id: string) => void;
 }
-
-const mockTemplates = [
-  {
-    id: "onyx-1",
-    name: "Onyx Glass",
-    tag: "Dark",
-    bgClass: "bg-[#0c0d0e]/95 border-white/15 text-white",
-    headerTitle: "My Top 10 Tracks",
-    timeRange: "Last 6 Months",
-    sampleTracks: [
-      { title: "Track 01", subtitle: "Artist Name", right: "3:20" },
-      { title: "Track 02", subtitle: "Artist Name", right: "3:50" },
-      { title: "Track 03", subtitle: "Artist Name", right: "2:47" },
-      { title: "Track 04", subtitle: "Artist Name", right: "2:54" },
-      { title: "Track 05", subtitle: "Artist Name", right: "2:58" },
-    ],
-  },
-  {
-    id: "newspaper-1",
-    name: "Newspaper",
-    tag: "Editorial",
-    bgClass: "bg-[#f4efe6] text-black border-stone-300",
-    headerTitle: "Tempotify News",
-    timeRange: "Last Year",
-    sampleTracks: [
-      { title: "My Top 10 Artists", subtitle: "Front Page Edition", right: "VOL. 1" },
-      { title: "Artist 01", subtitle: "Indie Rock, Alternative", right: "01" },
-      { title: "Artist 02", subtitle: "Pop, Synth-pop", right: "02" },
-      { title: "Artist 03", subtitle: "R&B, Soul", right: "03" },
-      { title: "Artist 04", subtitle: "Hip-Hop, Rap", right: "04" },
-    ],
-  },
-  {
-    id: "polaroid-1",
-    name: "Polaroid",
-    tag: "Photo Grid",
-    bgClass: "bg-[#e5e7eb] text-black border-zinc-300",
-    headerTitle: "My Top 10 Tracks...",
-    timeRange: "(Last Month)",
-    sampleTracks: [
-      { title: "Frame 01", subtitle: "Album Artwork + Title", right: "01" },
-      { title: "Frame 02", subtitle: "Album Artwork + Title", right: "02" },
-      { title: "Frame 03", subtitle: "Album Artwork + Title", right: "03" },
-      { title: "Frame 04", subtitle: "Album Artwork + Title", right: "04" },
-      { title: "Frame 05", subtitle: "Album Artwork + Title", right: "05" },
-    ],
-  },
-  {
-    id: "note-1",
-    name: "Note",
-    tag: "Memo",
-    bgClass: "bg-[#F9F9F9] text-stone-900 border-amber-200/80",
-    headerTitle: "My Top 10 Tracks",
-    timeRange: "Last 6 Months",
-    sampleTracks: [
-      { title: "Track 01", subtitle: "Artist Name", right: "3:29" },
-      { title: "Track 02", subtitle: "Artist Name", right: "2:57" },
-      { title: "Track 03", subtitle: "Artist Name", right: "3:53" },
-      { title: "Track 04", subtitle: "Artist Name", right: "3:34" },
-      { title: "Track 05", subtitle: "Artist Name", right: "4:12" },
-    ],
-  },
-  {
-    id: "pink-1",
-    name: "Hot Pink",
-    tag: "Bubbly",
-    bgClass: "bg-[#FFF0CC] text-[#1f2937] border-[#FE2A92]/40",
-    headerTitle: "My Top 10 Artists",
-    timeRange: "Last Month",
-    sampleTracks: [
-      { title: "Artist 01", subtitle: "Pop, Dance", right: "01" },
-      { title: "Artist 02", subtitle: "Indie Pop", right: "02" },
-      { title: "Artist 03", subtitle: "R&B", right: "03" },
-      { title: "Artist 04", subtitle: "Electronic", right: "04" },
-      { title: "Artist 05", subtitle: "Alternative", right: "05" },
-    ],
-  },
-  {
-    id: "matcha-1",
-    name: "Matcha",
-    tag: "Zen",
-    bgClass: "bg-[#F3EFE4] text-[#1F2A1D] border-[#2D4729]/50",
-    headerTitle: "Tea Room Sessions",
-    timeRange: "Last Year",
-    sampleTracks: [
-      { title: "Track 01", subtitle: "Artist Name", right: "3:20" },
-      { title: "Track 02", subtitle: "Artist Name", right: "3:50" },
-      { title: "Track 03", subtitle: "Artist Name", right: "2:47" },
-    ],
-  },
-  {
-    id: "hello-kitty-1",
-    name: "Hello Kitty",
-    tag: "Sanrio",
-    bgClass: "bg-white text-[#2B1B1E] border-[#E6002D]/60",
-    headerTitle: "My Top 10 Tracks",
-    timeRange: "Last Year",
-    sampleTracks: [
-      { title: "Track 01", subtitle: "Artist Name", right: "3:20" },
-      { title: "Track 02", subtitle: "Artist Name", right: "3:50" },
-      { title: "Track 03", subtitle: "Artist Name", right: "2:47" },
-    ],
-  },
-  {
-    id: "kuromi-1",
-    name: "Kuromi",
-    tag: "Gothic",
-    bgClass: "bg-[#0C0910] text-[#F5EFFA] border-[#FF2E93]/50",
-    headerTitle: "Midnight Mischief",
-    timeRange: "Last Year",
-    sampleTracks: [
-      { title: "Track 01", subtitle: "Artist Name", right: "3:20" },
-      { title: "Track 02", subtitle: "Artist Name", right: "3:50" },
-      { title: "Track 03", subtitle: "Artist Name", right: "2:47" },
-    ],
-  },
-  {
-    id: "cinnamoroll-1",
-    name: "Cinnamoroll",
-    tag: "Fluffy",
-    bgClass: "bg-[#D6EEFB] text-[#2B465E] border-[#5BA3C7]/50",
-    headerTitle: "Cloud Sessions",
-    timeRange: "Last Year",
-    sampleTracks: [
-      { title: "Track 01", subtitle: "Artist Name", right: "3:20" },
-      { title: "Track 02", subtitle: "Artist Name", right: "3:50" },
-      { title: "Track 03", subtitle: "Artist Name", right: "2:47" },
-    ],
-  },
-  {
-    id: "gta-6-1",
-    name: "GTA 6",
-    tag: "Vice City",
-    bgClass: "bg-[#190530] text-white border-[#00F0FF]/50",
-    headerTitle: "Vice City Nights",
-    timeRange: "Last Year",
-    sampleTracks: [
-      { title: "Track 01", subtitle: "Artist Name", right: "3:20" },
-      { title: "Track 02", subtitle: "Artist Name", right: "3:50" },
-      { title: "Track 03", subtitle: "Artist Name", right: "2:47" },
-    ],
-  },
-  {
-    id: "gta-5-1",
-    name: "GTA 5",
-    tag: "Los Santos",
-    bgClass: "bg-[#0D120E] text-[#F4F4F0] border-[#56A832]/50",
-    headerTitle: "My Top 10 Tracks",
-    timeRange: "Last Year",
-    sampleTracks: [
-      { title: "Track 01", subtitle: "Artist Name", right: "3:20" },
-      { title: "Track 02", subtitle: "Artist Name", right: "3:50" },
-      { title: "Track 03", subtitle: "Artist Name", right: "2:47" },
-    ],
-  },
-  {
-    id: "street-1",
-    name: "Street",
-    tag: "Urban",
-    bgClass: "bg-[#ECECE7] text-[#101010] border-[#FF4D00]/60",
-    headerTitle: "Street Vibes",
-    timeRange: "Last Year",
-    sampleTracks: [
-      { title: "Track 01", subtitle: "Artist Name", right: "3:20" },
-      { title: "Track 02", subtitle: "Artist Name", right: "3:50" },
-      { title: "Track 03", subtitle: "Artist Name", right: "2:47" },
-    ],
-  },
-];
 
 export default function HeroShowcase3D({ onSelectTemplate }: HeroShowcase3DProps) {
   const [activeTab, setActiveTab] = useState<number>(0);
@@ -219,13 +50,13 @@ export default function HeroShowcase3D({ onSelectTemplate }: HeroShowcase3DProps
     pointerY.set(0);
   };
 
-  const current = mockTemplates[activeTab];
+  const current = templateRegistry[activeTab] || templateRegistry[0];
 
   return (
-    <div ref={stageRef} className="relative mx-auto w-full max-w-4xl pt-4">
+    <div ref={stageRef} className="relative mx-auto w-full max-w-5xl pt-4">
       {/* Template Switcher with animated layoutId pill */}
-      <div className="flex flex-wrap justify-center items-center gap-1.5 mb-8 z-20 relative p-1.5 rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-md w-fit mx-auto">
-        {mockTemplates.map((tpl, idx) => {
+      <div className="flex flex-wrap justify-center items-center gap-1.5 mb-8 z-20 relative p-1.5 rounded-2xl sm:rounded-full bg-white/[0.03] border border-white/[0.08] backdrop-blur-md w-fit mx-auto">
+        {templateRegistry.map((tpl, idx) => {
           const isActive = activeTab === idx;
           return (
             <button
@@ -234,7 +65,7 @@ export default function HeroShowcase3D({ onSelectTemplate }: HeroShowcase3DProps
                 setActiveTab(idx);
                 onSelectTemplate?.(tpl.id);
               }}
-              className={`relative flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 ${
+              className={`relative flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium transition-colors duration-200 ${
                 isActive ? "text-black" : "text-white/65 hover:text-white"
               }`}
             >
@@ -245,16 +76,18 @@ export default function HeroShowcase3D({ onSelectTemplate }: HeroShowcase3DProps
                   className="absolute inset-0 rounded-full bg-white shadow-[0_0_20px_rgba(255,255,255,0.25)]"
                 />
               )}
-              <span className="relative z-10 font-semibold">{tpl.name}</span>
-              <span
-                className={`relative z-10 text-[10px] px-1.5 py-0.5 rounded-full hidden sm:inline-block ${
-                  isActive
-                    ? "bg-black/10 text-black/80"
-                    : "bg-white/[0.07] text-white/50"
-                }`}
-              >
-                {tpl.tag}
-              </span>
+              <span className="relative z-10 font-semibold">{tpl.title}</span>
+              {tpl.tags[0] && (
+                <span
+                  className={`relative z-10 text-[10px] px-1.5 py-0.5 rounded-full hidden md:inline-block ${
+                    isActive
+                      ? "bg-black/10 text-black/80"
+                      : "bg-white/[0.07] text-white/50"
+                  }`}
+                >
+                  {tpl.tags[0]}
+                </span>
+              )}
             </button>
           );
         })}
@@ -283,7 +116,7 @@ export default function HeroShowcase3D({ onSelectTemplate }: HeroShowcase3DProps
             scale: scrollScale,
             transformStyle: "preserve-3d",
           }}
-          className="w-full max-w-[420px] md:max-w-[450px]"
+          className="w-full max-w-[290px] sm:max-w-[330px]"
         >
           <motion.div
             style={{
@@ -303,61 +136,12 @@ export default function HeroShowcase3D({ onSelectTemplate }: HeroShowcase3DProps
                 animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
                 exit={{ opacity: 0, y: -12, filter: "blur(6px)" }}
                 transition={{ duration: 0.28, ease: [0.16, 1, 0.3, 1] }}
-                className={`relative rounded-3xl p-6 md:p-7 border shadow-[0_35px_80px_-20px_rgba(0,0,0,0.85)] ${current.bgClass}`}
+                className="relative rounded-3xl overflow-hidden border border-white/15 shadow-[0_35px_80px_-20px_rgba(0,0,0,0.85)] bg-[#0a0a0a]"
               >
-                {/* Header */}
-                <div className="flex items-center justify-between border-b pb-4 mb-5 border-current/15">
-                  <div className="flex items-center gap-3">
-                    <div className="h-9 w-9 rounded-full bg-[#1DB954] flex items-center justify-center text-black font-bold shadow-md">
-                      <Disc3 className="w-5 h-5 animate-spin [animation-duration:8s]" />
-                    </div>
-                    <div className="text-left">
-                      <h4 className="font-bold text-sm tracking-tight leading-none">
-                        {current.headerTitle}
-                      </h4>
-                      <p className="text-[11px] opacity-65 mt-1">
-                        {current.timeRange}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="text-[11px] font-mono px-2.5 py-1 rounded-full bg-current/10 font-medium">
-                    9:16 JPEG
-                  </span>
-                </div>
-
-                {/* Sample List */}
-                <div className="space-y-2.5">
-                  {current.sampleTracks.map((trk, i) => (
-                    <motion.div
-                      key={i}
-                      initial={{ opacity: 0, x: -6 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: i * 0.04, duration: 0.25 }}
-                      className="flex items-center justify-between text-xs py-2 px-2.5 rounded-xl bg-current/[0.04]"
-                    >
-                      <div className="flex items-center gap-2.5 overflow-hidden text-left">
-                        <span className="font-mono opacity-50 text-[11px] w-4">
-                          0{i + 1}
-                        </span>
-                        <div className="truncate">
-                          <p className="font-semibold truncate">{trk.title}</p>
-                          <p className="opacity-60 text-[10px] truncate">
-                            {trk.subtitle}
-                          </p>
-                        </div>
-                      </div>
-                      <span className="opacity-60 font-mono text-[10px] shrink-0 ml-3">
-                        {trk.right}
-                      </span>
-                    </motion.div>
-                  ))}
-                </div>
-
-                {/* Footer */}
-                <div className="mt-6 pt-4 border-t border-current/15 flex items-center justify-between text-[11px] opacity-70">
-                  <SpotifySVG width={74} height={22} fill="currentColor" />
-                  <span className="font-mono">tempotify.app</span>
-                </div>
+                <ScaledTemplatePreview
+                  templateId={current.id}
+                  className="aspect-[9/16]"
+                />
               </motion.div>
             </AnimatePresence>
           </motion.div>

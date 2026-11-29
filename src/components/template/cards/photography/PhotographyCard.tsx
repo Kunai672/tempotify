@@ -21,11 +21,11 @@ const PhotographyCard = forwardRef<HTMLDivElement, PhotographyCardProps>((props,
       {({ title, timeRange, items }: { title: string; timeRange: string; items: any[] }) => (
         <div className="w-full h-full rounded-none p-4 bg-gray-200">
           <div className="h-full flex flex-col justify-between">
-            <div className="mt-2 mb-4 flex items-baseline">
-              <h3 className="w-max text-left text-5xl mr-2">
+            <div className="mt-2 mb-4 flex flex-wrap items-baseline gap-x-2">
+              <h3 className="text-left text-4xl leading-tight min-w-0">
                 <span>{title}...</span>
               </h3>
-              <p className="text-lg text-right">({timeRange})</p>
+              <p className="text-base text-right shrink-0">({timeRange})</p>
             </div>
 
             <div className="grid grow grid-cols-3">

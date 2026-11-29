@@ -66,7 +66,7 @@ const StreetCard = forwardRef<HTMLDivElement, StreetCardProps>((props, ref) => {
           {/* Oversized Brutalist Title */}
           <div className="mt-3 mb-2.5 flex items-end justify-between gap-2">
             <h2
-              className={`${league_spartan.className} text-5xl uppercase leading-[0.92] tracking-tighter text-[#101010]`}
+              className={`${league_spartan.className} text-[38px] uppercase leading-[0.95] tracking-tighter text-[#101010] truncate min-w-0 flex-1`}
             >
               {title}
             </h2>

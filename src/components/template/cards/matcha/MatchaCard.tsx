@@ -84,7 +84,7 @@ const MatchaCard = forwardRef<HTMLDivElement, MatchaCardProps>((props, ref) => {
                 First Harvest • 一番茶
               </p>
               <h2
-                className={`${alice.className} text-4xl leading-[1.05] text-[#1F2A1D] tracking-tight`}
+                className={`${alice.className} text-[34px] leading-tight text-[#1F2A1D] tracking-tight truncate`}
               >
                 {title}
               </h2>

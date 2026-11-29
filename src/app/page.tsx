@@ -12,6 +12,7 @@ import PillButton from "@/components/slyte/PillButton";
 import GlassCard from "@/components/slyte/GlassCard";
 import HeroShowcase3D from "@/components/slyte/HeroShowcase3D";
 import BentoGrid from "@/components/slyte/BentoGrid";
+import ScaledTemplatePreview from "@/components/template/ScaledTemplatePreview";
 import SpotifySVG from "@/components/svg/SpotifySVG";
 import { ArrowRight, Disc, Download, SlidersHorizontal } from "lucide-react";
 
@@ -148,7 +149,7 @@ export default function Home() {
   ];
 
   const highlights = [
-    { value: "5", label: "Aesthetic Templates" },
+    { value: "12", label: "Aesthetic Templates" },
     { value: "Top 10", label: "Artists or Tracks" },
     { value: "3", label: "Spotify Time Ranges" },
     { value: "JPEG", label: "9:16 Image Export" },
@@ -285,23 +286,22 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
               {templates.map((tpl, idx) => (
                 <GlassCard
                   key={tpl.id}
                   tiltOnHover
-                  delay={idx * 0.05}
+                  delay={idx * 0.04}
                   className="p-4 cursor-pointer"
                   onClick={handleGetStarted}
                 >
                   <div>
-                    <div className="relative aspect-square w-full rounded-xl overflow-hidden mb-4 bg-black/40 border border-white/10 group-hover:border-[#1DB954]/50 transition-colors">
-                      <img
-                        src={tpl.img}
-                        alt={tpl.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    <div className="relative aspect-[9/16] w-full rounded-xl overflow-hidden mb-4 bg-black/40 border border-white/10 group-hover:border-[#1DB954]/50 transition-colors">
+                      <ScaledTemplatePreview
+                        templateId={tpl.id}
+                        className="w-full h-full group-hover:scale-[1.03] transition-transform duration-500"
                       />
-                      <span className="absolute top-2.5 right-2.5 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-md text-white border border-white/20">
+                      <span className="absolute top-2.5 right-2.5 z-10 text-[10px] font-mono font-semibold px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-md text-white border border-white/20">
                         {tpl.badge}
                       </span>
                     </div>
