@@ -95,7 +95,7 @@ const mockTemplates = [
     id: "matcha-1",
     name: "Matcha",
     tag: "Zen",
-    bgClass: "bg-[#F4F1E8] text-[#2C3A2C] border-[#6B8F71]/40",
+    bgClass: "bg-[#F3EFE4] text-[#1F2A1D] border-[#2D4729]/50",
     headerTitle: "Tea Room Sessions",
     timeRange: "Last Year",
     sampleTracks: [
@@ -108,7 +108,7 @@ const mockTemplates = [
     id: "hello-kitty-1",
     name: "Hello Kitty",
     tag: "Sanrio",
-    bgClass: "bg-[#FFE5EF] text-[#4A1F2A] border-[#FF2E88]/40",
+    bgClass: "bg-white text-[#2B1B1E] border-[#E6002D]/60",
     headerTitle: "My Top 10 Tracks",
     timeRange: "Last Year",
     sampleTracks: [
@@ -121,7 +121,7 @@ const mockTemplates = [
     id: "kuromi-1",
     name: "Kuromi",
     tag: "Gothic",
-    bgClass: "bg-[#0E0A12] text-[#E0D0E0] border-[#9B59B6]/40",
+    bgClass: "bg-[#0C0910] text-[#F5EFFA] border-[#FF2E93]/50",
     headerTitle: "Midnight Mischief",
     timeRange: "Last Year",
     sampleTracks: [
@@ -134,7 +134,7 @@ const mockTemplates = [
     id: "cinnamoroll-1",
     name: "Cinnamoroll",
     tag: "Fluffy",
-    bgClass: "bg-[#E8F4FA] text-[#3A4A5A] border-[#87CEEB]/40",
+    bgClass: "bg-[#D6EEFB] text-[#2B465E] border-[#5BA3C7]/50",
     headerTitle: "Cloud Sessions",
     timeRange: "Last Year",
     sampleTracks: [
@@ -147,7 +147,7 @@ const mockTemplates = [
     id: "gta-6-1",
     name: "GTA 6",
     tag: "Vice City",
-    bgClass: "bg-[#0B0413] text-white border-[#FF2E97]/40",
+    bgClass: "bg-[#190530] text-white border-[#00F0FF]/50",
     headerTitle: "Vice City Nights",
     timeRange: "Last Year",
     sampleTracks: [
@@ -160,7 +160,7 @@ const mockTemplates = [
     id: "gta-5-1",
     name: "GTA 5",
     tag: "Los Santos",
-    bgClass: "bg-[#0A0F0A] text-[#E8E8E8] border-[#8CC63F]/40",
+    bgClass: "bg-[#0D120E] text-[#F4F4F0] border-[#56A832]/50",
     headerTitle: "My Top 10 Tracks",
     timeRange: "Last Year",
     sampleTracks: [
@@ -173,7 +173,7 @@ const mockTemplates = [
     id: "street-1",
     name: "Street",
     tag: "Urban",
-    bgClass: "bg-[#0A0A0A] text-[#EDEDED] border-[#8CC63F]/40",
+    bgClass: "bg-[#ECECE7] text-[#101010] border-[#FF4D00]/60",
     headerTitle: "Street Vibes",
     timeRange: "Last Year",
     sampleTracks: [

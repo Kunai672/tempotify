@@ -2,9 +2,49 @@ import React, { forwardRef } from "react";
 import BaseTemplate, { BaseTemplateProps } from "../../BaseTemplate";
 import SpotifySVG from "@/components/svg/SpotifySVG";
 import HelloKittyListItem from "../../shared/HelloKittyListItem";
+import { modak, poppins, poppins600 } from "@/public/fonts";
 import dateFormat from "dateformat";
 
 interface HelloKittyCardProps extends Omit<BaseTemplateProps, "children"> {}
+
+function KittyBowSVG({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 80 50" className={className} fill="none">
+      {/* Left bow loop */}
+      <path
+        d="M36 25C26 10 8 8 6 22C4 35 18 42 36 28Z"
+        fill="#E6002D"
+        stroke="#2B1B1E"
+        strokeWidth="3.5"
+        strokeLinejoin="round"
+      />
+      {/* Right bow loop */}
+      <path
+        d="M44 25C54 10 72 8 74 22C76 35 62 42 44 28Z"
+        fill="#E6002D"
+        stroke="#2B1B1E"
+        strokeWidth="3.5"
+        strokeLinejoin="round"
+      />
+      {/* Inner creases */}
+      <path
+        d="M20 23C24 23 28 24 31 26M60 23C56 23 52 24 49 26"
+        stroke="#2B1B1E"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+      />
+      {/* Center knot */}
+      <circle
+        cx="40"
+        cy="26"
+        r="8.5"
+        fill="#E6002D"
+        stroke="#2B1B1E"
+        strokeWidth="3.5"
+      />
+    </svg>
+  );
+}
 
 const HelloKittyCard = forwardRef<HTMLDivElement, HelloKittyCardProps>((props, ref) => {
   const { title, timeRange, items, templateId, volNo = 1 } = props;
@@ -17,44 +57,106 @@ const HelloKittyCard = forwardRef<HTMLDivElement, HelloKittyCardProps>((props, r
       items={items}
       templateId={templateId}
       volNo={volNo}
-      className="text-[#4A1F2A] bg-[#FFE5EF] select-none"
+      className={`text-[#2B1B1E] bg-[#FFF5F7] select-none overflow-hidden ${poppins.className}`}
     >
-      {({ title, timeRange, volNo, items }: { title: string; timeRange: string; volNo: number; items: any[] }) => (
-        <div className="w-full h-full relative overflow-hidden p-8 flex flex-col">
-          <div className="pointer-events-none absolute inset-0 opacity-[0.18]" style={{ backgroundImage: "radial-gradient(#FF2E88 1.5px, transparent 1.5px)", backgroundSize: "26px 26px" }} />
-          <div className="pointer-events-none absolute -top-20 -right-20 w-64 h-64 rounded-full bg-white/60 blur-[10px]" />
-
-          <div className="relative z-10 flex items-center justify-between pb-3">
-            <div className="flex items-center gap-2">
-              <span className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white border-2 border-[#4A1F2A]">
-                <span className="text-lg leading-none">🎀</span>
-              </span>
-              <span className="font-bold text-sm uppercase tracking-[0.2em] text-[#FF2E88]">Tempotify</span>
+      {({
+        title,
+        timeRange,
+        volNo,
+        items,
+      }: {
+        title: string;
+        timeRange: string;
+        volNo: number;
+        items: any[];
+      }) => (
+        <div
+          className="w-full h-full p-4 flex flex-col relative"
+          style={{
+            backgroundColor: "#FFFFFF",
+            backgroundImage:
+              "linear-gradient(90deg, rgba(230, 0, 45, 0.22) 50%, transparent 50%), linear-gradient(rgba(230, 0, 45, 0.22) 50%, transparent 50%)",
+            backgroundSize: "28px 28px",
+          }}
+        >
+          {/* Inner White Kawaii Sticker Sheet */}
+          <div className="w-full h-full bg-white rounded-[26px] border-[3px] border-[#2B1B1E] shadow-[6px_6px_0_#2B1B1E] p-4 flex flex-col overflow-hidden">
+            {/* Top Sanrio Stationery Bar */}
+            <div className="flex items-center justify-between pb-2.5 border-b-2 border-dashed border-[#FF9EBB]">
+              <div className="flex items-center gap-2">
+                <KittyBowSVG className="w-10 h-6" />
+                <span
+                  className={`${poppins600.className} text-[11px] uppercase tracking-[0.18em] text-[#E6002D]`}
+                >
+                  Hello Kitty
+                </span>
+              </div>
+              <div className="flex items-center gap-1.5">
+                <span
+                  className={`${poppins600.className} text-[10px] px-2 py-0.5 rounded-full bg-[#0057B8] text-white border-[1.5px] border-[#2B1B1E]`}
+                >
+                  {timeRange}
+                </span>
+                <span
+                  className={`${poppins600.className} text-[10px] px-2 py-0.5 rounded-full bg-[#FFD400] text-[#2B1B1E] border-[1.5px] border-[#2B1B1E]`}
+                >
+                  VOL.{volNo}
+                </span>
+              </div>
             </div>
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#C46A88]">Vol. {volNo}</span>
-          </div>
 
-          <div className="relative z-10 mt-4 mb-5 text-center">
-            <p className="text-[10px] uppercase tracking-[0.3em] text-[#C46A88] mb-2">{dateFormat(new Date(), "mmmm d, yyyy")}</p>
-            <h2 className="text-5xl font-black text-[#FF2E88] leading-none tracking-tight" style={{ textShadow: "3px 3px 0 #fff" }}>
-              {title}
-            </h2>
-            <div className="inline-block mt-3 px-4 py-1 rounded-full bg-white border-2 border-[#FFB3C6]">
-              <p className="text-[11px] font-bold uppercase tracking-[0.15em] text-[#C46A88]">{timeRange}</p>
+            {/* Title Banner */}
+            <div className="my-2.5 text-center relative">
+              <div className="flex items-center justify-center gap-3">
+                <span className="text-[#FFD400] text-lg leading-none">★</span>
+                <h2
+                  className={`${modak.className} text-4xl text-[#E6002D] leading-none tracking-wide`}
+                  style={{
+                    WebkitTextStroke: "1.5px #2B1B1E",
+                    textShadow: "3px 3px 0 #FFD400",
+                  }}
+                >
+                  {title}
+                </h2>
+                <span className="text-[#0057B8] text-lg leading-none">♥</span>
+              </div>
+              <p className="text-[10px] uppercase tracking-[0.22em] text-[#7A545E] mt-1">
+                {dateFormat(new Date(), "mmmm d, yyyy")}
+              </p>
             </div>
-          </div>
 
-          <div className="relative z-10 flex-1 flex flex-col justify-between py-1 space-y-2">
-            {items.slice(0, 10).map((item, index) => (
-              <HelloKittyListItem key={item.id || index} item={item} rank={index + 1} />
-            ))}
-          </div>
+            {/* #1 Hero Sticker */}
+            {items.length > 0 && (
+              <div className="mb-3">
+                <HelloKittyListItem item={items[0]} rank={1} featured />
+              </div>
+            )}
 
-          <div className="relative z-10 pt-3 mt-auto flex items-center justify-between">
-            <SpotifySVG fill="#FF2E88" width={84} height={25} />
-            <span className="inline-flex items-center justify-center w-7 h-7 rounded-full bg-white border-2 border-[#FF2E88]">
-              <span className="text-sm leading-none">🎀</span>
-            </span>
+            {/* #2 - #10 Sticker Grid (3x3) */}
+            <div className="grid grid-cols-3 gap-2.5 flex-1 content-start">
+              {items.slice(1, 10).map((item, index) => (
+                <HelloKittyListItem
+                  key={item.id || index + 1}
+                  item={item}
+                  rank={index + 2}
+                />
+              ))}
+            </div>
+
+            {/* Footer */}
+            <div className="pt-2.5 mt-auto border-t-2 border-dashed border-[#FF9EBB] flex items-center justify-between">
+              <SpotifySVG fill="#E6002D" width={76} height={22} />
+              <div className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-[#E6002D] border border-[#2B1B1E]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#FFD400] border border-[#2B1B1E]" />
+                <span className="w-2.5 h-2.5 rounded-full bg-[#0057B8] border border-[#2B1B1E]" />
+                <span
+                  className={`${poppins600.className} text-[10px] uppercase tracking-[0.2em] text-[#2B1B1E] ml-1`}
+                >
+                  Tempotify
+                </span>
+              </div>
+            </div>
           </div>
         </div>
       )}
