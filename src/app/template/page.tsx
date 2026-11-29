@@ -241,6 +241,7 @@ export default function TemplatePage() {
                 setSelectedTemplate(null);
               } else {
                 setSelectedTemplate(template);
+                setViewIndex(1); // Go directly to preview
               }
             }}
             selectedTemplate={selectedTemplate}
