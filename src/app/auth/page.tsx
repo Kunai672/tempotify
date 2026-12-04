@@ -10,6 +10,8 @@ import { useUserContext } from "../../../public/utils/context/UserContext";
 import getData from "../../../public/utils/firebase/db/getData";
 import setData from "../../../public/utils/firebase/db/setData";
 import UserProfile from "../../../public/ts/types/UserProfile";
+import { analytics } from "../../../public/utils/firebase/firebase";
+import { logEvent } from "firebase/analytics";
 
 export default function AuthPage() {
   const [loading, setLoading] = useState(true);
@@ -57,6 +59,13 @@ export default function AuthPage() {
 
         if (userData && userCtx) {
           userCtx.setUserProfile(userData);
+          // Log analytics event for successful authentication
+          const analyticsInstance = await analytics;
+          if (analyticsInstance) {
+            logEvent(analyticsInstance, "user_authenticated", {
+              method: "authorization_code",
+            });
+          }
         }
 
         router.push("/template");
